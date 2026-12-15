@@ -1,6 +1,6 @@
 local scrPath = (os.getenv("HOME") or "") .. "/.config/hypr/Scripts"
 local mainMod = "SUPER"
-local TERMINAL = "wezterm"
+local TERMINAL = "kitty"
 local EDITOR = "codium"
 local EXPLORER = "nautilus --new-window"
 local BROWSER = scrPath .. "/browser-launcher.sh"
@@ -11,21 +11,31 @@ local KEY = {
 	EDITOR = ("%s + C"):format(mainMod),
 	BROWSER = ("%s + B"):format(mainMod),
 	LAUNCHER = ("%s + SPACE"):format(mainMod),
+	SPOTLIGHT_BAR = "ALT + SPACE",
 	LOCK = ("%s + L"):format(mainMod),
+	LOCK_ALT = ("%s + ALT + L"):format(mainMod),
 	SETTINGS = ("%s + T"):format(mainMod),
-	CHEATSHEET_TOGGLE = ("%s + H"):format(mainMod),
-	CHEATSHEET_REFRESH = ("%s + SHIFT + H"):format(mainMod),
-	HYPR_KEYS_PANEL = ("%s + K"):format(mainMod),
+	SETTINGS_ALT = ("%s + comma"):format(mainMod),
+	POWERMENU = ("%s + Escape"):format(mainMod),
+	CHEATSHEET = ("%s + H"):format(mainMod),
+	CHEATSHEET_ALT = ("%s + K"):format(mainMod),
+	NOTIFICATIONS = ("%s + N"):format(mainMod),
+	CONTROL_CENTER = ("%s + SHIFT + N"):format(mainMod),
+	CLIPBOARD = ("%s + V"):format(mainMod),
+	PROCESS_LIST = ("%s + M"):format(mainMod),
+	PROCESS_LIST_ALT = ("%s + SHIFT + Escape"):format(mainMod),
+	WALLPAPER = ("%s + Y"):format(mainMod),
+	THEME_TOGGLE = ("%s + SHIFT + T"):format(mainMod),
+	OVERVIEW = ("%s + tab"):format(mainMod),
+	WORKSPACE_NEXT_MONITOR = ("%s + grave"):format(mainMod),
 	STEAM = ("%s + S"):format(mainMod),
-	MUSIC = ("%s + M"):format(mainMod),
-	VIDEO = ("%s + V"):format(mainMod),
+	VIDEO = ("%s + SHIFT + V"):format(mainMod),
 
 	CLOSE = ("%s + Q"):format(mainMod),
 	FLOAT = ("%s + W"):format(mainMod),
 	FULLSCREEN = ("%s + F"):format(mainMod),
 
-	WORKSPACE_NEXT_MONITOR = ("%s + tab"):format(mainMod),
-	WORKSPACE_PREV_MONITOR = ("%s + SHIFT + tab"):format(mainMod),
+	WORKSPACE_PREV_MONITOR = ("%s + SHIFT + grave"):format(mainMod),
 
 	FOCUS_LEFT = ("%s + left"):format(mainMod),
 	FOCUS_RIGHT = ("%s + right"):format(mainMod),
@@ -60,16 +70,65 @@ local KEY = {
 	RESIZE_MODE = ("%s + X"):format(mainMod),
 }
 
--- 1. Applications
+-- 1. Applications & DMS Shell Controls
 hl.bind(KEY.TERMINAL, hl.dsp.exec_cmd(TERMINAL), { description = "Terminal" })
 hl.bind(KEY.EXPLORER, hl.dsp.exec_cmd(EXPLORER), { description = "File manager" })
 hl.bind(KEY.EDITOR, hl.dsp.exec_cmd(EDITOR), { description = "Code editor" })
 hl.bind(KEY.BROWSER, hl.dsp.exec_cmd(BROWSER), { description = "Browser" })
-hl.bind(KEY.LAUNCHER, hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"), { description = "Toggle launcher" })
-hl.bind(KEY.LOCK, hl.dsp.exec_cmd("noctalia msg screen-lock"), { description = "Lock screen" })
-hl.bind(KEY.SETTINGS, hl.dsp.exec_cmd("noctalia msg settings-toggle"), { description = "Toggle settings" })
+hl.bind(KEY.LAUNCHER, hl.dsp.exec_cmd("dms ipc call spotlight toggle"), { description = "Toggle launcher" })
+hl.bind(
+	KEY.SPOTLIGHT_BAR,
+	hl.dsp.exec_cmd("dms ipc call spotlight-bar toggle"),
+	{ description = "Toggle spotlight bar" }
+)
+hl.bind(KEY.LOCK, hl.dsp.exec_cmd("dms ipc call lock lock"), { description = "Lock screen" })
+hl.bind(KEY.LOCK_ALT, hl.dsp.exec_cmd("dms ipc call lock lock"), { description = "Lock screen" })
+hl.bind(KEY.SETTINGS, hl.dsp.exec_cmd("dms ipc call settings toggle"), { description = "Toggle settings" })
+hl.bind(
+	KEY.SETTINGS_ALT,
+	hl.dsp.exec_cmd("dms ipc call settings focusOrToggle"),
+	{ description = "Focus or toggle settings" }
+)
+hl.bind(KEY.POWERMENU, hl.dsp.exec_cmd("dms ipc call powermenu toggle"), { description = "Toggle power menu" })
+hl.bind(
+	KEY.CHEATSHEET,
+	hl.dsp.exec_cmd("dms ipc call keybinds toggle hyprland"),
+	{ description = "Toggle keybinds cheatsheet" }
+)
+hl.bind(
+	KEY.CHEATSHEET_ALT,
+	hl.dsp.exec_cmd("dms ipc call keybinds toggle hyprland"),
+	{ description = "Toggle keybinds cheatsheet" }
+)
+hl.bind(
+	KEY.NOTIFICATIONS,
+	hl.dsp.exec_cmd("dms ipc call notifications toggle"),
+	{ description = "Toggle notifications" }
+)
+hl.bind(
+	KEY.CONTROL_CENTER,
+	hl.dsp.exec_cmd("dms ipc call control-center toggle"),
+	{ description = "Toggle control center" }
+)
+hl.bind(KEY.CLIPBOARD, hl.dsp.exec_cmd("dms ipc call clipboard toggle"), { description = "Toggle clipboard manager" })
+hl.bind(
+	KEY.PROCESS_LIST,
+	hl.dsp.exec_cmd("dms ipc call processlist focusOrToggle"),
+	{ description = "Toggle process list" }
+)
+hl.bind(
+	KEY.PROCESS_LIST_ALT,
+	hl.dsp.exec_cmd("dms ipc call processlist focusOrToggle"),
+	{ description = "Toggle process list" }
+)
+hl.bind(KEY.WALLPAPER, hl.dsp.exec_cmd("dms ipc call dankdash wallpaper"), { description = "Browse wallpapers" })
+hl.bind(KEY.THEME_TOGGLE, hl.dsp.exec_cmd("dms ipc call theme toggle"), { description = "Toggle light/dark theme" })
+hl.bind(
+	KEY.OVERVIEW,
+	hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"),
+	{ description = "Toggle workspace overview" }
+)
 hl.bind(KEY.STEAM, hl.dsp.exec_cmd("steam"), { description = "Steam" })
-hl.bind(KEY.MUSIC, hl.dsp.exec_cmd("quodlibet"), { description = "Music player" })
 hl.bind(
 	KEY.VIDEO,
 	hl.dsp.exec_cmd("mpv --player-operation-mode=pseudo-gui --force-window=immediate"),
@@ -202,13 +261,38 @@ hl.bind(KEY.MOUSE_DRAG, hl.dsp.window.drag(), { mouse = true, description = "Dra
 hl.bind(KEY.MOUSE_RESIZE, hl.dsp.window.resize(), { mouse = true, description = "Resize window" })
 hl.bind(KEY.RESIZE_MODE, hl.dsp.window.resize(), { description = "Resize mode" })
 
--- 10. Media
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Play or pause" })
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true, description = "Next track" })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true, description = "Previous track" })
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 5"), { locked = true, description = "Volume up" })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("pamixer -d 5"), { locked = true, description = "Volume down" })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pamixer -t"), { locked = true, description = "Toggle mute" })
+-- 10. Media & Audio
+hl.bind(
+	"XF86AudioPlay",
+	hl.dsp.exec_cmd("dms ipc call mpris playPause"),
+	{ locked = true, description = "Play or pause" }
+)
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("dms ipc call mpris next"), { locked = true, description = "Next track" })
+hl.bind(
+	"XF86AudioPrev",
+	hl.dsp.exec_cmd("dms ipc call mpris previous"),
+	{ locked = true, description = "Previous track" }
+)
+hl.bind(
+	"XF86AudioRaiseVolume",
+	hl.dsp.exec_cmd("dms ipc call audio increment 5 || wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"),
+	{ locked = true, description = "Volume up" }
+)
+hl.bind(
+	"XF86AudioLowerVolume",
+	hl.dsp.exec_cmd("dms ipc call audio decrement 5 || wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+	{ locked = true, description = "Volume down" }
+)
+hl.bind(
+	"XF86AudioMute",
+	hl.dsp.exec_cmd("dms ipc call audio mute || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+	{ locked = true, description = "Toggle mute" }
+)
+hl.bind(
+	"XF86AudioMicMute",
+	hl.dsp.exec_cmd("dms ipc call mic mute || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+	{ locked = true, description = "Toggle microphone mute" }
+)
 
 -- 11. Brightness
 hl.bind(
@@ -221,10 +305,5 @@ hl.bind(
 	hl.dsp.exec_cmd("brightnessctl set 5%-"),
 	{ locked = true, description = "Brightness down" }
 )
-
--- 12. Others
-local ipc = "noctalia msg "
-hl.bind("SUPER + Escape", hl.dsp.exec_cmd(ipc .. "panel-toggle session"))
-hl.bind(KEY.LOCK, hl.dsp.exec_cmd("noctalia msg session lock"), { description = "Lock screen" })
 
 return true

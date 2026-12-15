@@ -1,0 +1,2 @@
+To restore backup run:
+dms backup restore <archive.tar.gz>

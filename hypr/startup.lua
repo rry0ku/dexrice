@@ -19,7 +19,7 @@ local exec_once = {
 	"/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 || /usr/libexec/polkit-gnome-authentication-agent-1",
 	"gnome-keyring-daemon --start --components=secrets",
 	"systemctl --user start --ignore-dependencies xdg-desktop-portal-hyprland.service xdg-desktop-portal.service",
-	"noctalia",
+	"dms run",
 	"sh -c 'sleep 3 && easyeffects --gapplication-service'",
 }
 

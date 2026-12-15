@@ -6,7 +6,19 @@ package.path = table.concat({
 }, ";")
 
 -- Clear cached modules so they re-execute on reload (ensures binds/rules re-register)
-for _, mod in ipairs({ "monitors", "inputs", "keybind", "windowrules", "animations", "themes.theme" }) do
+for _, mod in ipairs({
+	"monitors",
+	"inputs",
+	"keybind",
+	"windowrules",
+	"animations",
+	"themes.theme",
+	"dms.colors",
+	"dms.layout",
+	"dms.windowrules",
+	"dms.binds",
+	"dms.binds-user",
+}) do
 	package.loaded[mod] = nil
 end
 
@@ -18,7 +30,6 @@ require("windowrules")
 require("animations")
 require("themes.theme")
 
-local colors = require("noctalia.noctalia-colors")
 hl.config({
 	dwindle = {
 		preserve_split = true,
@@ -38,14 +49,18 @@ hl.config({
 		force_zero_scaling = true,
 	},
 	general = {
-		col = colors.general.col,
 		snap = {
 			enabled = true,
 		},
 	},
-	group = colors.group,
 })
-
 
 -- HyprMod managed settings
 require("hyprland-gui")
+
+-- DMS Include Configs
+require("dms.colors")
+require("dms.layout")
+require("dms.windowrules")
+require("dms.binds")
+require("dms.binds-user")
