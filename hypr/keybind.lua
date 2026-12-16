@@ -62,12 +62,18 @@ local KEY = {
 	MOVE_TO_NEXT_WORKSPACE = ("%s + CTRL + ALT + right"):format(mainMod),
 	MOVE_TO_PREV_WORKSPACE = ("%s + CTRL + ALT + left"):format(mainMod),
 
-	SCROLL_WORKSPACE_NEXT = ("%s + mouse_down"):format(mainMod),
-	SCROLL_WORKSPACE_PREV = ("%s + mouse_up"):format(mainMod),
-
 	MOUSE_DRAG = ("%s + mouse:272"):format(mainMod),
 	MOUSE_RESIZE = ("%s + mouse:273"):format(mainMod),
 	RESIZE_MODE = ("%s + X"):format(mainMod),
+
+	ZOOM_IN_MOUSE = ("%s + mouse_up"):format(mainMod),
+	ZOOM_OUT_MOUSE = ("%s + mouse_down"):format(mainMod),
+	ZOOM_BLOCK_LEFT = ("%s + mouse_left"):format(mainMod),
+	ZOOM_BLOCK_RIGHT = ("%s + mouse_right"):format(mainMod),
+	ZOOM_RESET_MOUSE = ("%s + mouse:274"):format(mainMod),
+	ZOOM_IN_KEY = ("%s + equal"):format(mainMod),
+	ZOOM_OUT_KEY = ("%s + minus"):format(mainMod),
+	ZOOM_RESET_KEY = ("%s + CTRL + 0"):format(mainMod),
 }
 
 -- 1. Applications & DMS Shell Controls
@@ -248,15 +254,7 @@ hl.bind(
 	{ description = "Move to previous workspace" }
 )
 
--- 8. Mouse Workspace Navigation
-hl.bind(KEY.SCROLL_WORKSPACE_NEXT, hl.dsp.focus({ workspace = "e+1" }), { description = "Scroll to next workspace" })
-hl.bind(
-	KEY.SCROLL_WORKSPACE_PREV,
-	hl.dsp.focus({ workspace = "e-1" }),
-	{ description = "Scroll to previous workspace" }
-)
-
--- 9. Mouse Window Management
+-- 8. Mouse Window Management
 hl.bind(KEY.MOUSE_DRAG, hl.dsp.window.drag(), { mouse = true, description = "Drag window" })
 hl.bind(KEY.MOUSE_RESIZE, hl.dsp.window.resize(), { mouse = true, description = "Resize window" })
 hl.bind(KEY.RESIZE_MODE, hl.dsp.window.resize(), { description = "Resize mode" })
@@ -305,5 +303,45 @@ hl.bind(
 	hl.dsp.exec_cmd("brightnessctl set 5%-"),
 	{ locked = true, description = "Brightness down" }
 )
+
+-- 12. Live Screen Zoom
+local function change_zoom(delta)
+	local current = hl.get_config("cursor.zoom_factor") or 1.0
+	local target = math.max(1.0, math.min(5.0, current + delta))
+	hl.config({ cursor = { zoom_factor = target } })
+end
+
+local zoom_cooling = false
+local function scroll_zoom(delta)
+	if zoom_cooling then
+		return
+	end
+	zoom_cooling = true
+	change_zoom(delta)
+	hl.timer(function()
+		zoom_cooling = false
+	end, { timeout = 40, type = "oneshot" })
+end
+
+local function reset_zoom()
+	hl.config({ cursor = { zoom_factor = 1.0 } })
+end
+
+hl.bind(KEY.ZOOM_IN_MOUSE, function()
+	scroll_zoom(0.20)
+end, { description = "Screen zoom in" })
+hl.bind(KEY.ZOOM_OUT_MOUSE, function()
+	scroll_zoom(-0.20)
+end, { description = "Screen zoom out" })
+hl.bind(KEY.ZOOM_BLOCK_LEFT, hl.dsp.no_op(), { description = "Block horizontal scroll while zooming" })
+hl.bind(KEY.ZOOM_BLOCK_RIGHT, hl.dsp.no_op(), { description = "Block horizontal scroll while zooming" })
+hl.bind(KEY.ZOOM_RESET_MOUSE, reset_zoom, { click = true, description = "Screen zoom reset" })
+hl.bind(KEY.ZOOM_IN_KEY, function()
+	change_zoom(0.25)
+end, { repeating = true, description = "Screen zoom in" })
+hl.bind(KEY.ZOOM_OUT_KEY, function()
+	change_zoom(-0.25)
+end, { repeating = true, description = "Screen zoom out" })
+hl.bind(KEY.ZOOM_RESET_KEY, reset_zoom, { description = "Screen zoom reset" })
 
 return true

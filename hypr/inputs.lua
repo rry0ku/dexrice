@@ -15,6 +15,16 @@ hl.config({
 		special_fallthrough = true,
 		follow_mouse = 1,
 	},
+	cursor = {
+		inactive_timeout = 3,
+		hide_on_key_press = true,
+		zoom_factor = 1.0,
+		zoom_rigid = false,
+	},
+	binds = {
+		pass_mouse_when_bound = false,
+		scroll_event_delay = 0,
+	},
 })
 
 local gestures = {
