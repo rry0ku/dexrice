@@ -144,48 +144,82 @@ fi
 . "$HOME/.cargo/env"
 
 push() {
-  if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    echo "Not inside a git repository." >&2
-    return 1
+  local status_out unmerged conflict_out add_out diff_out commit_out push_out ahead rc msg need_commit=1
+
+  status_out=$(git status --porcelain 2>&1)
+  rc=$?
+  if [ "$rc" -ne 0 ]; then
+    printf '%s\n' "$status_out" >&2
+    return "$rc"
   fi
 
-  if [ -z "$(git status --porcelain)" ]; then
-    echo "Nothing to commit"
-    return 0
+  if [ -z "$status_out" ]; then
+    need_commit=0
+    if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+      ahead=$(git rev-list --count '@{u}..HEAD' 2>/dev/null)
+      if [ -z "$ahead" ] || [ "$ahead" = "0" ]; then
+        echo "Nothing to commit"
+        return 0
+      fi
+    elif ! git rev-parse --verify HEAD >/dev/null 2>&1; then
+      echo "Nothing to commit"
+      return 0
+    fi
   fi
 
-  local msg
-  if [ $# -gt 0 ]; then
-    msg="$*"
-  else
-    read -r -p "Commit message: " msg || return 1
+  if [ "$need_commit" -eq 1 ]; then
+    unmerged=$(git ls-files -u 2>/dev/null)
+    if [ -n "$unmerged" ]; then
+      conflict_out=$(git commit 2>&1)
+      rc=$?
+      printf '%s\n' "$conflict_out" >&2
+      return "$rc"
+    fi
+
+    if [ $# -gt 0 ]; then
+      msg="$*"
+    else
+      IFS= read -r -p "Commit message: " msg || return 1
+    fi
+
+    add_out=$(git add -A 2>&1)
+    rc=$?
+    if [ "$rc" -ne 0 ]; then
+      printf '%s\n' "$add_out" >&2
+      return "$rc"
+    fi
+
+    diff_out=$(git diff --cached --quiet 2>&1)
+    rc=$?
+    if [ "$rc" -eq 0 ]; then
+      if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+        ahead=$(git rev-list --count '@{u}..HEAD' 2>/dev/null)
+        if [ -z "$ahead" ] || [ "$ahead" = "0" ]; then
+          echo "Nothing to commit"
+          return 0
+        fi
+      else
+        echo "Nothing to commit"
+        return 0
+      fi
+    elif [ "$rc" -ne 1 ]; then
+      printf '%s\n' "$diff_out" >&2
+      return "$rc"
+    else
+      commit_out=$(git commit -m "$msg" 2>&1)
+      rc=$?
+      if [ "$rc" -ne 0 ]; then
+        printf '%s\n' "$commit_out" >&2
+        return "$rc"
+      fi
+    fi
   fi
 
-  if [ -z "${msg// /}" ]; then
-    echo "Aborted: commit message cannot be empty." >&2
-    return 1
-  fi
-
-  local add_out commit_out push_out rc
-  if ! add_out=$(git add -A 2>&1); then
-    printf '%s\n' "$add_out" >&2
-    return 1
-  fi
-
-  if git diff --cached --quiet; then
-    echo "Nothing to commit"
-    return 0
-  fi
-
-  if ! commit_out=$(git commit -m "$msg" 2>&1); then
-    printf '%s\n' "$commit_out" >&2
-    return 1
-  fi
-
-  if push_out=$(git push 2>&1); then
+  push_out=$(git push 2>&1)
+  rc=$?
+  if [ "$rc" -eq 0 ]; then
     printf '\033[1;32mSuccessfully pushed to GitHub\033[0m\n'
   else
-    rc=$?
     printf '%s\n' "$push_out" >&2
     return "$rc"
   fi

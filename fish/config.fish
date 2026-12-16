@@ -53,51 +53,83 @@ alias dotk='cd ~/.config/kitty/'
 fish_add_path /home/dex/.local/bin
 
 function push
-    if not git rev-parse --is-inside-work-tree >/dev/null 2>&1
-        echo "Not inside a git repository." >&2
-        return 1
+    set -l status_out (git status --porcelain 2>&1 | string collect)
+    set -l rc $pipestatus[1]
+    if test $rc -ne 0
+        printf '%s\n' -- "$status_out" >&2
+        return $rc
     end
 
-    if test -z (git status --porcelain | string collect)
-        echo "Nothing to commit"
-        return 0
+    set -l need_commit 1
+    if test -z "$status_out"
+        set need_commit 0
+        if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1
+            set -l ahead (git rev-list --count '@{u}..HEAD' 2>/dev/null)
+            if test -z "$ahead" -o "$ahead" = 0
+                echo "Nothing to commit"
+                return 0
+            end
+        else if not git rev-parse --verify HEAD >/dev/null 2>&1
+            echo "Nothing to commit"
+            return 0
+        end
     end
 
-    set -l msg
-    if test (count $argv) -gt 0
-        set msg (string join " " -- $argv)
-    else
-        read -P "Commit message: " msg; or return 1
-    end
+    if test $need_commit -eq 1
+        set -l unmerged (git ls-files -u 2>/dev/null | string collect)
+        if test -n "$unmerged"
+            set -l conflict_out (git commit 2>&1 | string collect)
+            set rc $pipestatus[1]
+            printf '%s\n' -- "$conflict_out" >&2
+            return $rc
+        end
 
-    if test -z (string trim -- $msg)
-        echo "Aborted: commit message cannot be empty." >&2
-        return 1
-    end
+        set -l msg
+        if test (count $argv) -gt 0
+            set msg (string join " " -- $argv)
+        else
+            read -P "Commit message: " msg; or return 1
+        end
 
-    set -l add_out (git add -A 2>&1 | string collect)
-    if test $pipestatus[1] -ne 0
-        printf '%s\n' $add_out >&2
-        return 1
-    end
+        set -l add_out (git add -A 2>&1 | string collect)
+        set rc $pipestatus[1]
+        if test $rc -ne 0
+            printf '%s\n' -- "$add_out" >&2
+            return $rc
+        end
 
-    if git diff --cached --quiet
-        echo "Nothing to commit"
-        return 0
-    end
-
-    set -l commit_out (git commit -m "$msg" 2>&1 | string collect)
-    if test $pipestatus[1] -ne 0
-        printf '%s\n' $commit_out >&2
-        return 1
+        set -l diff_out (git diff --cached --quiet 2>&1 | string collect)
+        set rc $pipestatus[1]
+        if test $rc -eq 0
+            if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1
+                set -l ahead (git rev-list --count '@{u}..HEAD' 2>/dev/null)
+                if test -z "$ahead" -o "$ahead" = 0
+                    echo "Nothing to commit"
+                    return 0
+                end
+            else
+                echo "Nothing to commit"
+                return 0
+            end
+        else if test $rc -ne 1
+            printf '%s\n' -- "$diff_out" >&2
+            return $rc
+        else
+            set -l commit_out (git commit -m "$msg" 2>&1 | string collect)
+            set rc $pipestatus[1]
+            if test $rc -ne 0
+                printf '%s\n' -- "$commit_out" >&2
+                return $rc
+            end
+        end
     end
 
     set -l push_out (git push 2>&1 | string collect)
-    set -l rc $pipestatus[1]
+    set rc $pipestatus[1]
     if test $rc -eq 0
         echo "Successfully pushed to GitHub"
     else
-        printf '%s\n' $push_out >&2
+        printf '%s\n' -- "$push_out" >&2
         return $rc
     end
 end
