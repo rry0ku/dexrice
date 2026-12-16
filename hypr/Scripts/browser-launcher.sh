@@ -1,12 +1,22 @@
 #!/bin/bash
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:$PATH"
 
-for b in firefox brave-origin helium-browser brave zen-browser vivaldi librewolf; do
+PRIVATE=0
+if [ "$1" = "private" ]; then
+  PRIVATE=1
+  shift
+fi
+
+for b in firefox helium brave-origin brave zen-browser vivaldi librewolf; do
   if command -v "$b" >/dev/null 2>&1; then
+    if [ "$PRIVATE" = 1 ]; then
+      case "$b" in
+      firefox | zen-browser | librewolf) exec "$b" --private-window "$@" ;;
+      *) exec "$b" --incognito "$@" ;;
+      esac
+    fi
     exec "$b" "$@"
-    exit 0
   fi
 done
 
-# If nothing found
 notify-send "No browser found" "Install Brave, Firefox, Zen Browser, Vivaldi, or LibreWolf."

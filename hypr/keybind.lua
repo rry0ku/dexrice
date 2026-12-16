@@ -4,12 +4,14 @@ local TERMINAL = "kitty"
 local EDITOR = "codium"
 local EXPLORER = "nautilus --new-window"
 local BROWSER = scrPath .. "/browser-launcher.sh"
+local BROWSER_PRIVATE = BROWSER .. " private"
 
 local KEY = {
 	TERMINAL = ("%s + RETURN"):format(mainMod),
 	EXPLORER = ("%s + E"):format(mainMod),
 	EDITOR = ("%s + C"):format(mainMod),
 	BROWSER = ("%s + B"):format(mainMod),
+	BROWSER_PRIVATE = ("%s + SHIFT + B"):format(mainMod),
 	LAUNCHER = ("%s + SPACE"):format(mainMod),
 	SPOTLIGHT_BAR = "ALT + SPACE",
 	LOCK = ("%s + L"):format(mainMod),
@@ -81,6 +83,7 @@ hl.bind(KEY.TERMINAL, hl.dsp.exec_cmd(TERMINAL), { description = "Terminal" })
 hl.bind(KEY.EXPLORER, hl.dsp.exec_cmd(EXPLORER), { description = "File manager" })
 hl.bind(KEY.EDITOR, hl.dsp.exec_cmd(EDITOR), { description = "Code editor" })
 hl.bind(KEY.BROWSER, hl.dsp.exec_cmd(BROWSER), { description = "Browser" })
+hl.bind(KEY.BROWSER_PRIVATE, hl.dsp.exec_cmd(BROWSER_PRIVATE), { description = "Private browser" })
 hl.bind(KEY.LAUNCHER, hl.dsp.exec_cmd("dms ipc call spotlight toggle"), { description = "Toggle launcher" })
 hl.bind(
 	KEY.SPOTLIGHT_BAR,
