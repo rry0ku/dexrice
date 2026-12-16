@@ -86,6 +86,7 @@ PKGS_WAYLAND=(
     xorg-xwayland
     hypridle
     hyprpicker                  # Wayland color picker for Hyprland
+    hyprshot                    # Hyprland screenshot utility
     xdg-desktop-portal
     xdg-desktop-portal-hyprland
     xdg-desktop-portal-gtk
