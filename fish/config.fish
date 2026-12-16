@@ -95,7 +95,7 @@ function push
     set -l push_out (git push 2>&1 | string collect)
     set -l rc $pipestatus[1]
     if test $rc -eq 0
-        printf '\033[1;32mSuccessfully pushed to GitHub\033[0m\n'
+        echo "Successfully pushed to GitHub"
     else
         printf '%s\n' $push_out >&2
         return $rc
