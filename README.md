@@ -24,7 +24,7 @@
 | **Shell & Prompt** | `fish/`, `.bashrc`, `starship.toml` |
 | **Editors** | `nvim/`, `vscodium/` |
 | **Apps & Audio** | `vesktop/`, `fastfetch/`, `pipewire/`, `icons/`, `backgrounds/` (40+ wallpapers) |
-| **Setup Script** | `essentials.sh` — installs all essential Hyprland, Wayland, XDG portal, GStreamer, audio, CLI, and font packages on a fresh Arch install |
+| **Setup Script** | `install.sh` — installs all essential Hyprland, Wayland, XDG portal, GStreamer, audio, CLI, and font packages on a fresh Arch install |
 
 ---
 
@@ -37,28 +37,21 @@ git clone https://github.com/rry0ku/dexrice.git ~/dexrice
 cd ~/dexrice
 ```
 
-### 2. Install essential packages
+### 2. Install packages & copy configs
 
 ```bash
-./essentials.sh            # Interactive install
-# ./essentials.sh --dry-run  # Preview packages without installing
-# ./essentials.sh -y         # Non-interactive (--noconfirm)
+./install.sh               # Install packages & copy configs
+# ./install.sh --dry-run   # Preview changes without modifying anything
+# ./install.sh -y          # Non-interactive (--noconfirm)
+# ./install.sh --skip-configs  # Install packages only
 ```
 
-### 3. Restore DMS settings
+Existing configs are automatically backed up to `~/.config-backup-<timestamp>/` before copying.
 
-```bash
-dms backup restore ~/dexrice/dms/dms-settings.tar.gz
-```
-
-### 4. Apply dotfiles
-
-Copy or symlink the config directories you want into `~/.config/` (back up your existing configs first):
-
-```bash
-cp -r ~/dexrice/{hypr,kitty,fish,nvim,fastfetch,wezterm,vesktop} ~/.config/
-cp ~/dexrice/starship.toml ~/.config/starship.toml
-```
+> **Manual DMS restore:**
+> ```bash
+> dms backup restore ~/dexrice/dms/dms-settings.tar.gz
+> ```
 
 ---
 
@@ -155,7 +148,7 @@ cp ~/dexrice/starship.toml ~/.config/starship.toml
 ```text
 dexrice/
 ├── ss.png              # Main desktop screenshot
-├── essentials.sh       # Arch Linux Hyprland/Wayland package installer
+├── install.sh       # Arch Linux Hyprland/Wayland package installer
 ├── hypr/               # Hyprland Lua configs, keybinds, window rules & scripts
 ├── dms/                # DMS settings backup & restore notes
 ├── kitty/              # Kitty terminal config & DMS theme
