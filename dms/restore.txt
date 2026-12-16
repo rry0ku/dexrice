@@ -1,2 +1,5 @@
-To restore backup run:
+To restore backup, run:
 dms backup restore <archive.tar.gz>
+
+To create a backup, run:
+dms backup create -o ~/dms-settings.tar.gz
