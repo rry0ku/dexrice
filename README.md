@@ -30,20 +30,26 @@
 
 ## Quick Start (Fresh Arch Install)
 
-### 1. Clone the repository
+### One-line install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rry0ku/dexrice/main/install.sh | bash
+```
+
+*(For completely unattended install, pass `-y`:)*
+```bash
+curl -fsSL https://raw.githubusercontent.com/rry0ku/dexrice/main/install.sh | bash -s -- -y
+```
+
+### Or clone manually
 
 ```bash
 git clone https://github.com/rry0ku/dexrice.git ~/dexrice
 cd ~/dexrice
-```
-
-### 2. Install packages & copy configs
-
-```bash
-./install.sh               # Install packages & copy configs
-# ./install.sh --dry-run   # Preview changes without modifying anything
-# ./install.sh -y          # Non-interactive (--noconfirm)
-# ./install.sh --skip-configs  # Install packages only
+./install.sh                  # Interactive TUI menu
+# ./install.sh --dry-run      # Preview changes without modifying anything
+# ./install.sh -y             # Non-interactive (--noconfirm)
+# ./install.sh --skip-configs # Install packages only
 ```
 
 Existing configs are automatically backed up to `~/.config-backup-<timestamp>/` before copying.

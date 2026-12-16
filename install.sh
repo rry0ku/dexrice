@@ -13,6 +13,33 @@
 
 set -euo pipefail
 
+REPO_URL="https://github.com/rry0ku/dexrice.git"
+REPO_DIR="${DEXRICE_DIR:-$HOME/dexrice}"
+
+# Self-bootstrap when piped via: curl -fsSL https://raw.githubusercontent.com/rry0ku/dexrice/main/install.sh | bash
+if [[ -z "${BASH_SOURCE[0]:-}" || ! -d "$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-.}")" 2>/dev/null && pwd)/hypr" ]]; then
+    if [[ $EUID -eq 0 ]]; then
+        printf "Do not run this script as root.\n" >&2
+        exit 1
+    fi
+    if ! command -v git >/dev/null 2>&1; then
+        printf "Installing git...\n"
+        sudo pacman -Sy --needed --noconfirm git
+    fi
+    if [[ -d "$REPO_DIR/.git" ]]; then
+        printf "Updating existing repo at %s...\n" "$REPO_DIR"
+        git -C "$REPO_DIR" pull --ff-only || true
+    else
+        printf "Cloning dexrice into %s...\n" "$REPO_DIR"
+        git clone --depth 1 "$REPO_URL" "$REPO_DIR"
+    fi
+    if [[ -r /dev/tty ]]; then
+        exec bash "$REPO_DIR/install.sh" "$@" </dev/tty
+    else
+        exec bash "$REPO_DIR/install.sh" "$@"
+    fi
+fi
+
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 # ---------------------------------------------------------------------------
