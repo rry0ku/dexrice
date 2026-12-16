@@ -11,6 +11,8 @@ set -U fish_color_valid_path d4d4d4
 #    fastfetch
 #end
 
+fish_add_path ~/.cargo/bin
+
 function starship_transient_prompt_func
     starship module character
 end
