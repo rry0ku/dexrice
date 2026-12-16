@@ -51,3 +51,53 @@ alias vk='nvim ~/.config/kitty/kitty.conf'
 alias dotk='cd ~/.config/kitty/'
 
 fish_add_path /home/dex/.local/bin
+
+function push
+    if not git rev-parse --is-inside-work-tree >/dev/null 2>&1
+        echo "Not inside a git repository." >&2
+        return 1
+    end
+
+    if test -z (git status --porcelain | string collect)
+        echo "Nothing to commit"
+        return 0
+    end
+
+    set -l msg
+    if test (count $argv) -gt 0
+        set msg (string join " " -- $argv)
+    else
+        read -P "Commit message: " msg; or return 1
+    end
+
+    if test -z (string trim -- $msg)
+        echo "Aborted: commit message cannot be empty." >&2
+        return 1
+    end
+
+    set -l add_out (git add -A 2>&1 | string collect)
+    if test $pipestatus[1] -ne 0
+        printf '%s\n' $add_out >&2
+        return 1
+    end
+
+    if git diff --cached --quiet
+        echo "Nothing to commit"
+        return 0
+    end
+
+    set -l commit_out (git commit -m "$msg" 2>&1 | string collect)
+    if test $pipestatus[1] -ne 0
+        printf '%s\n' $commit_out >&2
+        return 1
+    end
+
+    set -l push_out (git push 2>&1 | string collect)
+    set -l rc $pipestatus[1]
+    if test $rc -eq 0
+        echo "Successfully pushed to GitHub"
+    else
+        printf '%s\n' $push_out >&2
+        return $rc
+    end
+end

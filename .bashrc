@@ -143,4 +143,52 @@ if ! shopt -oq posix; then
 fi
 . "$HOME/.cargo/env"
 
+push() {
+  if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    echo "Not inside a git repository." >&2
+    return 1
+  fi
+
+  if [ -z "$(git status --porcelain)" ]; then
+    echo "Nothing to commit"
+    return 0
+  fi
+
+  local msg
+  if [ $# -gt 0 ]; then
+    msg="$*"
+  else
+    read -r -p "Commit message: " msg || return 1
+  fi
+
+  if [ -z "${msg// /}" ]; then
+    echo "Aborted: commit message cannot be empty." >&2
+    return 1
+  fi
+
+  local add_out commit_out push_out rc
+  if ! add_out=$(git add -A 2>&1); then
+    printf '%s\n' "$add_out" >&2
+    return 1
+  fi
+
+  if git diff --cached --quiet; then
+    echo "Nothing to commit"
+    return 0
+  fi
+
+  if ! commit_out=$(git commit -m "$msg" 2>&1); then
+    printf '%s\n' "$commit_out" >&2
+    return 1
+  fi
+
+  if push_out=$(git push 2>&1); then
+    echo "Successfully pushed to GitHub"
+  else
+    rc=$?
+    printf '%s\n' "$push_out" >&2
+    return "$rc"
+  fi
+}
+
 # Added by Antigravity CLI installer
