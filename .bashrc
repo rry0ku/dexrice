@@ -183,7 +183,7 @@ push() {
   fi
 
   if push_out=$(git push 2>&1); then
-    echo "Successfully pushed to GitHub"
+    printf '\033[1;32mSuccessfully pushed to GitHub\033[0m\n'
   else
     rc=$?
     printf '%s\n' "$push_out" >&2

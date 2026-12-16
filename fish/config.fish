@@ -95,7 +95,7 @@ function push
     set -l push_out (git push 2>&1 | string collect)
     set -l rc $pipestatus[1]
     if test $rc -eq 0
-        echo "Successfully pushed to GitHub"
+        printf '%sSuccessfully pushed to GitHub%s\n' (set_color --bold green) (set_color normal)
     else
         printf '%s\n' $push_out >&2
         return $rc
