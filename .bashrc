@@ -158,11 +158,11 @@ push() {
     if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
       ahead=$(git rev-list --count '@{u}..HEAD' 2>/dev/null)
       if [ -z "$ahead" ] || [ "$ahead" = "0" ]; then
-        echo "Nothing to commit"
+        printf '\033[1;33mNothing to commit\033[0m\n'
         return 0
       fi
     elif ! git rev-parse --verify HEAD >/dev/null 2>&1; then
-      echo "Nothing to commit"
+      printf '\033[1;33mNothing to commit\033[0m\n'
       return 0
     fi
   fi
@@ -172,7 +172,7 @@ push() {
     if [ -n "$unmerged" ]; then
       conflict_out=$(git commit 2>&1)
       rc=$?
-      printf '%s\n' "$conflict_out" >&2
+      printf '\033[1;33m%s\033[0m\n' "$conflict_out" >&2
       return "$rc"
     fi
 
@@ -195,11 +195,11 @@ push() {
       if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
         ahead=$(git rev-list --count '@{u}..HEAD' 2>/dev/null)
         if [ -z "$ahead" ] || [ "$ahead" = "0" ]; then
-          echo "Nothing to commit"
+          printf '\033[1;33mNothing to commit\033[0m\n'
           return 0
         fi
       else
-        echo "Nothing to commit"
+        printf '\033[1;33mNothing to commit\033[0m\n'
         return 0
       fi
     elif [ "$rc" -ne 1 ]; then
@@ -220,7 +220,14 @@ push() {
   if [ "$rc" -eq 0 ]; then
     printf '\033[1;32mSuccessfully pushed to GitHub\033[0m\n'
   else
-    printf '%s\n' "$push_out" >&2
+    case "$push_out" in
+      *"No configured push destination"* | *"has no upstream branch"*)
+        printf '\033[1;33m%s\033[0m\n' "$push_out" >&2
+        ;;
+      *)
+        printf '%s\n' "$push_out" >&2
+        ;;
+    esac
     return "$rc"
   fi
 }

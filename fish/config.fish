@@ -56,7 +56,7 @@ function push
     set -l status_out (git status --porcelain 2>&1 | string collect)
     set -l rc $pipestatus[1]
     if test $rc -ne 0
-        printf '%s\n' -- "$status_out" >&2
+        printf '%s\n' "$status_out" >&2
         return $rc
     end
 
@@ -66,11 +66,11 @@ function push
         if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1
             set -l ahead (git rev-list --count '@{u}..HEAD' 2>/dev/null)
             if test -z "$ahead" -o "$ahead" = 0
-                echo "Nothing to commit"
+                printf '\033[1;33mNothing to commit\033[0m\n'
                 return 0
             end
         else if not git rev-parse --verify HEAD >/dev/null 2>&1
-            echo "Nothing to commit"
+            printf '\033[1;33mNothing to commit\033[0m\n'
             return 0
         end
     end
@@ -80,7 +80,7 @@ function push
         if test -n "$unmerged"
             set -l conflict_out (git commit 2>&1 | string collect)
             set rc $pipestatus[1]
-            printf '%s\n' -- "$conflict_out" >&2
+            printf '\033[1;33m%s\033[0m\n' "$conflict_out" >&2
             return $rc
         end
 
@@ -94,7 +94,7 @@ function push
         set -l add_out (git add -A 2>&1 | string collect)
         set rc $pipestatus[1]
         if test $rc -ne 0
-            printf '%s\n' -- "$add_out" >&2
+            printf '%s\n' "$add_out" >&2
             return $rc
         end
 
@@ -104,21 +104,21 @@ function push
             if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1
                 set -l ahead (git rev-list --count '@{u}..HEAD' 2>/dev/null)
                 if test -z "$ahead" -o "$ahead" = 0
-                    echo "Nothing to commit"
+                    printf '\033[1;33mNothing to commit\033[0m\n'
                     return 0
                 end
             else
-                echo "Nothing to commit"
+                printf '\033[1;33mNothing to commit\033[0m\n'
                 return 0
             end
         else if test $rc -ne 1
-            printf '%s\n' -- "$diff_out" >&2
+            printf '%s\n' "$diff_out" >&2
             return $rc
         else
             set -l commit_out (git commit -m "$msg" 2>&1 | string collect)
             set rc $pipestatus[1]
             if test $rc -ne 0
-                printf '%s\n' -- "$commit_out" >&2
+                printf '%s\n' "$commit_out" >&2
                 return $rc
             end
         end
@@ -127,9 +127,12 @@ function push
     set -l push_out (git push 2>&1 | string collect)
     set rc $pipestatus[1]
     if test $rc -eq 0
-        echo "Successfully pushed to GitHub"
+        printf '\033[1;32mSuccessfully pushed to GitHub\033[0m\n'
+    else if string match -q -- '*No configured push destination*' "$push_out"; or string match -q -- '*has no upstream branch*' "$push_out"
+        printf '\033[1;33m%s\033[0m\n' "$push_out" >&2
+        return $rc
     else
-        printf '%s\n' -- "$push_out" >&2
+        printf '%s\n' "$push_out" >&2
         return $rc
     end
 end
