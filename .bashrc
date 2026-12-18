@@ -103,6 +103,8 @@ alias ll='ls -a'
 alias yt='ytfzf'
 alias ytm='ytfzf -m'
 alias v='nvim'
+alias venv="source .venv/bin/activate.fish"
+alias cvenv="python3 -m venv .venv"
 alias ff='fastfetch'
 alias os='cat /etc/os-release'
 alias sessiontype='echo $XDG_SESSION_TYPE'
@@ -221,12 +223,12 @@ push() {
     printf '\033[1;32mSuccessfully pushed to GitHub\033[0m\n'
   else
     case "$push_out" in
-      *"No configured push destination"* | *"has no upstream branch"*)
-        printf '\033[1;33m%s\033[0m\n' "$push_out" >&2
-        ;;
-      *)
-        printf '%s\n' "$push_out" >&2
-        ;;
+    *"No configured push destination"* | *"has no upstream branch"*)
+      printf '\033[1;33m%s\033[0m\n' "$push_out" >&2
+      ;;
+    *)
+      printf '%s\n' "$push_out" >&2
+      ;;
     esac
     return "$rc"
   fi
