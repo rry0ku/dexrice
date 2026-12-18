@@ -298,13 +298,13 @@ hl.bind(
 -- 11. Brightness
 hl.bind(
 	"XF86MonBrightnessUp",
-	hl.dsp.exec_cmd("brightnessctl set 5%+"),
-	{ locked = true, description = "Brightness up" }
+	hl.dsp.exec_cmd('dms ipc call brightness increment 5 "" || brightnessctl set 5%+'),
+	{ locked = true, repeating = true, description = "Brightness up" }
 )
 hl.bind(
 	"XF86MonBrightnessDown",
-	hl.dsp.exec_cmd("brightnessctl set 5%-"),
-	{ locked = true, description = "Brightness down" }
+	hl.dsp.exec_cmd('dms ipc call brightness decrement 5 "" || brightnessctl set 5%-'),
+	{ locked = true, repeating = true, description = "Brightness down" }
 )
 
 -- 12. Live Screen Zoom
