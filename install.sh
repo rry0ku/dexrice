@@ -1,15 +1,4 @@
 #!/usr/bin/env bash
-# install.sh — Interactive Hyprland + Dank Material Shell (DMS) installer
-# for a fresh Arch Linux (or Arch-based) installation.
-#
-# Usage:
-#   ./install.sh                  # Interactive TUI menu
-#   ./install.sh -y               # Non-interactive full setup (--noconfirm)
-#   ./install.sh --dry-run        # Preview packages & config changes
-#   ./install.sh --configs-only   # Copy configs only (skip packages)
-#   ./install.sh --skip-configs   # Install packages only (skip configs)
-#   ./install.sh --skip-services  # Skip systemd user service setup
-#   ./install.sh -h | --help      # Show help
 
 set -euo pipefail
 
@@ -42,9 +31,6 @@ fi
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-# ---------------------------------------------------------------------------
-# Colors & TUI helpers
-# ---------------------------------------------------------------------------
 if [[ -t 1 ]]; then
     C_RESET='\033[0m'
     C_BOLD='\033[1m'
@@ -111,9 +97,6 @@ ask_yes_no() {
     done
 }
 
-# ---------------------------------------------------------------------------
-# CLI flags
-# ---------------------------------------------------------------------------
 DRY_RUN=false
 NOCONFIRM=false
 SKIP_PACKAGES=false
@@ -121,7 +104,6 @@ SKIP_CONFIGS=false
 SKIP_SERVICES=false
 NON_INTERACTIVE_MODE=false
 
-# Package group toggles (all enabled by default)
 USE_WAYLAND=true
 USE_MEDIA=true
 USE_SYSTEM=true
@@ -159,9 +141,6 @@ while [[ $# -gt 0 ]]; do
     shift
 done
 
-# ---------------------------------------------------------------------------
-# Preflight checks
-# ---------------------------------------------------------------------------
 if [[ $EUID -eq 0 ]]; then
     err "Do not run this script as root. It will invoke sudo when needed."
     exit 1
@@ -172,31 +151,25 @@ if ! $SKIP_PACKAGES && ! command -v pacman >/dev/null 2>&1; then
     exit 1
 fi
 
-# ---------------------------------------------------------------------------
-# Package groups (comment out anything you don't want)
-# ---------------------------------------------------------------------------
-
-# Wayland / Hyprland core, portals, screenshots, and clipboard
 PKGS_WAYLAND=(
     hyprland
     xorg-xwayland
     hypridle
-    hyprpicker                  # Wayland color picker for Hyprland
-    hyprshot                    # Hyprland screenshot utility
+    hyprpicker
+    hyprshot
     xdg-desktop-portal
     xdg-desktop-portal-hyprland
     xdg-desktop-portal-gtk
-    grim                        # Required for Hyprland screenshot portal & Flameshot
-    slurp                       # Interactive region selection for screenshots/portal
-    wl-clipboard                # wl-copy / wl-paste for terminal, Neovim, Fish, etc.
-    wl-clip-persist             # Keeps Wayland clipboard alive after closing source app
-    cliphist                    # Wayland clipboard history
-    flameshot                   # Screenshot & annotation tool
-    satty                       # Modern Wayland screenshot annotator
-    swappy                      # Wayland screenshot editor
+    grim                        # Required for xdg-desktop-portal-hyprland screenshots
+    slurp
+    wl-clipboard
+    wl-clip-persist             # Keeps Wayland clipboard alive after closing the source app
+    cliphist
+    flameshot
+    satty
+    swappy
 )
 
-# Audio, PipeWire, and GStreamer (prevents WebKitGTK / Tauri audio-sink crashes)
 PKGS_MEDIA=(
     pipewire
     pipewire-alsa
@@ -206,8 +179,8 @@ PKGS_MEDIA=(
     pavucontrol
     playerctl
     gstreamer
-    gst-plugins-base            # Core GStreamer audio/video elements
-    gst-plugins-good            # Provides autoaudiosink / pulsesink (needed by WebKitGTK)
+    gst-plugins-base
+    gst-plugins-good            # Provides autoaudiosink; prevents WebKitGTK/Tauri crashes
     gst-plugins-bad
     gst-plugins-ugly
     gst-libav
@@ -216,13 +189,12 @@ PKGS_MEDIA=(
     mpv
 )
 
-# Auth, keyring, XDG plumbing, hardware controls, Bluetooth, and filesystems
 PKGS_SYSTEM=(
-    xdg-user-dirs               # Standard ~/Desktop, ~/Downloads, etc.
-    xdg-utils                   # xdg-open, xdg-mime, xdg-settings
-    desktop-file-utils          # update-desktop-database, desktop-file-validate
-    shared-mime-info            # MIME database for file associations
-    libnotify                   # notify-send CLI for notifications
+    xdg-user-dirs
+    xdg-utils
+    desktop-file-utils
+    shared-mime-info
+    libnotify
     polkit-gnome
     polkit-kde-agent
     gnome-keyring
@@ -234,18 +206,17 @@ PKGS_SYSTEM=(
     blueman
     upower
     power-profiles-daemon
-    sof-firmware                # Sound Open Firmware for modern laptop audio
+    sof-firmware
     udiskie
-    ntfs-3g                     # Mount NTFS drives
-    exfatprogs                  # exFAT USB drives
-    dosfstools                  # FAT32 drives
+    ntfs-3g
+    exfatprogs
+    dosfstools
     qt5-wayland
     qt6-wayland
     qt6ct
     kvantum
 )
 
-# Terminal, shell, and modern CLI utilities
 PKGS_CLI=(
     kitty
     fish
@@ -270,7 +241,7 @@ PKGS_CLI=(
     tar
     rsync
     base-devel
-    pacman-contrib              # paccache, checkupdates
+    pacman-contrib
     openssh
     usbutils
     pciutils
@@ -279,7 +250,6 @@ PKGS_CLI=(
     man-pages
 )
 
-# File manager & desktop integration
 PKGS_DESKTOP=(
     nautilus
     file-roller
@@ -289,7 +259,6 @@ PKGS_DESKTOP=(
     nwg-look
 )
 
-# Fonts
 PKGS_FONTS=(
     ttf-jetbrains-mono-nerd
     noto-fonts
@@ -298,9 +267,6 @@ PKGS_FONTS=(
     otf-font-awesome
 )
 
-# ---------------------------------------------------------------------------
-# Interactive TUI Menu
-# ---------------------------------------------------------------------------
 toggle_mark() {
     if $1; then
         printf "${C_GREEN}[x]${C_RESET}"
@@ -380,7 +346,6 @@ else
     banner
 fi
 
-# Build selected package list
 ALL_PKGS=()
 $USE_WAYLAND && ALL_PKGS+=("${PKGS_WAYLAND[@]}")
 $USE_MEDIA   && ALL_PKGS+=("${PKGS_MEDIA[@]}")
@@ -392,16 +357,12 @@ if (( ${#ALL_PKGS[@]} == 0 )); then
     SKIP_PACKAGES=true
 fi
 
-# Tracking stats for final summary
 ALREADY_INSTALLED=0
 INSTALLED_COUNT=0
 COPIED_COUNT=0
 BACKUP_DIR=""
 BACKUP_CREATED=false
 
-# ---------------------------------------------------------------------------
-# Step 1: Check & Install Packages
-# ---------------------------------------------------------------------------
 step_header 1 3 "Packages"
 
 if $SKIP_PACKAGES; then
@@ -479,9 +440,6 @@ else
     fi
 fi
 
-# ---------------------------------------------------------------------------
-# Step 2: Copy dexrice configs to ~/.config (excluding personal/)
-# ---------------------------------------------------------------------------
 step_header 2 3 "Dotfiles (excluding personal/)"
 
 if $SKIP_CONFIGS; then
@@ -575,9 +533,6 @@ else
     fi
 fi
 
-# ---------------------------------------------------------------------------
-# Step 3: Post-install services
-# ---------------------------------------------------------------------------
 step_header 3 3 "Services & Portals"
 
 if $SKIP_SERVICES || $DRY_RUN; then
@@ -606,9 +561,6 @@ else
     fi
 fi
 
-# ---------------------------------------------------------------------------
-# Summary
-# ---------------------------------------------------------------------------
 printf "\n"
 printf "${C_GREEN}┌──────────────────────────────────────────────────────────────┐${C_RESET}\n"
 if $DRY_RUN; then
