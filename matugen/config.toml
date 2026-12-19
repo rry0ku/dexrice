@@ -9,7 +9,3 @@ post_hook = "pkill -USR2 btop || true"
 input_path = "~/.config/matugen/templates/cava-theme"
 output_path = "~/.config/cava/themes/dms"
 post_hook = "pkill -USR1 cava || true"
-
-[templates.fastfetch]
-input_path = "~/.config/matugen/templates/fastfetch.jsonc"
-output_path = "~/.config/fastfetch/config.jsonc"

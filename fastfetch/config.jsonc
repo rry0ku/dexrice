@@ -4,7 +4,7 @@
         "type": "file",
         "source": "~/.config/fastfetch/logo.txt",
         "color": {
-            "1": "38;2;132;214;194"
+            "1": "cyan"
         },
         "padding": {
             "top": 2,
@@ -13,87 +13,87 @@
         }
     },
     "display": {
-        "separator": ": "
+        "separator": " · "
     },
     "modules": [
         {
             "type": "custom",
-            "format": "\u001b[38;2;137;147;143m┌────────────────────Hardware────────────────────┐"
+            "format": "\u001b[90m╭──「 \u001b[36m機 Hardware\u001b[90m 」─────────────────────────────╮"
         },
         {
             "type": "host",
-            "key": "󰌢 PC",
-            "keyColor": "38;2;132;214;194"
+            "key": "  󰌢  PC",
+            "keyColor": "cyan"
         },
         {
             "type": "cpu",
-            "key": " ├─  ",
-            "keyColor": "38;2;132;214;194"
+            "key": "  ├─  ",
+            "keyColor": "cyan"
         },
         {
             "type": "gpu",
-            "key": " ├─ 󰍹 ",
-            "keyColor": "38;2;132;214;194"
+            "key": "  ├─ 󰍹 ",
+            "keyColor": "cyan"
         },
         {
             "type": "memory",
-            "key": " ├─ 󰑭 ",
-            "keyColor": "38;2;132;214;194"
+            "key": "  ├─ 󰑭 ",
+            "keyColor": "cyan"
         },
         {
             "type": "disk",
-            "key": " └─ 󰋊 ",
-            "keyColor": "38;2;132;214;194",
+            "key": "  └─ 󰋊 ",
+            "keyColor": "cyan",
             "folders": "/"
         },
         {
             "type": "custom",
-            "format": "\u001b[38;2;137;147;143m└────────────────────────────────────────────────┘"
+            "format": "\u001b[90m╰────────────────────────────────────────────────╯"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[38;2;137;147;143m┌────────────────────Software────────────────────┐"
+            "format": "\u001b[90m╭──「 \u001b[34m系 System\u001b[90m 」───────────────────────────────╮"
         },
         {
             "type": "os",
-            "key": "力 OS",
-            "keyColor": "38;2;177;204;196"
+            "key": "  力 OS",
+            "keyColor": "blue"
         },
         {
             "type": "kernel",
-            "key": " └─  ",
-            "keyColor": "38;2;177;204;196"
+            "key": "  └─  ",
+            "keyColor": "blue"
         },
         {
             "type": "custom",
-            "format": "\u001b[38;2;137;147;143m└────────────────────────────────────────────────┘"
+            "format": "\u001b[90m╰────────────────────────────────────────────────╯"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[38;2;137;147;143m┌───────────────Uptime / Age / DT────────────────┐"
+            "format": "\u001b[90m╭──「 \u001b[94m時 Time\u001b[90m 」─────────────────────────────────╮"
         },
         {
             "type": "command",
-            "key": "  >  OS Age  ",
-            "keyColor": "38;2;132;214;194",
+            "key": "  ・ Age ",
+            "keyColor": "bright_blue",
             "text": "birth=$(stat -c %W / 2>/dev/null); if [ -z \"$birth\" ] || [ \"$birth\" -le 0 ]; then birth=$(date -d \"$(awk 'NR==1{print $1}' /var/log/pacman.log | tr -d '[]')\" +%s); fi; echo \"$(( ($(date +%s) - birth) / 86400 )) days\""
         },
         {
             "type": "uptime",
-            "key": "  >  Uptime  ",
-            "keyColor": "38;2;132;214;194"
+            "key": "  ・ Up  ",
+            "keyColor": "bright_blue"
         },
         {
             "type": "datetime",
-            "key": "  >  DateTime",
-            "keyColor": "38;2;132;214;194",
+            "key": "  ・ Now ",
+            "keyColor": "bright_blue",
             "format": "{year}-{month-pretty}-{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty}"
         },
         {
             "type": "custom",
-            "format": "\u001b[38;2;137;147;143m└────────────────────────────────────────────────┘"
+            "format": "\u001b[90m╰────────────────────────────────────────────────╯"
         },
         "break",
         {
