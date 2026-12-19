@@ -284,6 +284,7 @@ PKGS_DESKTOP=(
   gvfs-mtp
   gvfs-smb
   nwg-look
+  firefox
   wireshark-qt
 )
 
@@ -479,18 +480,30 @@ else
     fi
 
     if [[ -d "$SCRIPT_DIR/firefox" ]]; then
-      FF_PROFILE=""
-      for ff_base in "$CONFIG_HOME/mozilla/firefox" "$HOME/.mozilla/firefox"; do
-        for cand in "$ff_base"/*.default-release "$ff_base"/*.default; do
-          if [[ -d "$cand" ]]; then
-            FF_PROFILE="$cand"
-            break 2
-          fi
+      find_ff_profile() {
+        for ff_base in "$CONFIG_HOME/mozilla/firefox" "$HOME/.mozilla/firefox"; do
+          for cand in "$ff_base"/*.default-release "$ff_base"/*.default; do
+            if [[ -d "$cand" ]]; then
+              printf '%s\n' "$cand"
+              return 0
+            fi
+          done
         done
-      done
+        return 1
+      }
+
+      FF_PROFILE="$(find_ff_profile || true)"
+      if [[ -z "$FF_PROFILE" ]] && ! $DRY_RUN && command -v firefox >/dev/null 2>&1; then
+        info "Initializing default Firefox profile headlessly..."
+        timeout 5 firefox --headless --first-startup >/dev/null 2>&1 || true
+        FF_PROFILE="$(find_ff_profile || true)"
+      fi
+
       if [[ -n "$FF_PROFILE" ]]; then
         deploy_item "$SCRIPT_DIR/firefox/user.js" "$FF_PROFILE/user.js"
         deploy_item "$SCRIPT_DIR/firefox/chrome" "$FF_PROFILE/chrome"
+      elif $DRY_RUN; then
+        info "[dry-run] Would initialize Firefox profile and copy firefox/user.js + firefox/chrome"
       else
         warn "No Firefox profile found — launch Firefox once, then re-run with --configs-only to apply firefox/ theme."
       fi
