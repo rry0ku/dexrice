@@ -170,6 +170,7 @@ fi
 
 PKGS_WAYLAND=(
   hyprland
+  dux-shell
   xorg-xwayland
   hypridle
   hyprpicker

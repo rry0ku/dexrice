@@ -171,14 +171,18 @@ Existing configs are automatically backed up to `~/.config-backup-<timestamp>/` 
 
 ```text
 dexrice/
-├── ss.png              # Main desktop screenshot
-├── install.sh       # Arch Linux Hyprland/Wayland package installer
+├── ss.png              # Desktop screenshot
+├── install.sh          # Install script
 ├── hypr/               # Hyprland Lua configs, keybinds, window rules & scripts
 ├── dms/                # DMS settings backup & restore notes
 ├── kitty/              # Kitty terminal config & DMS theme
 ├── wezterm/            # WezTerm config
 ├── fish/               # Fish shell config & aliases
+├── .bashrc             # Bash shell config & aliases
 ├── starship.toml       # Starship prompt config
+├── btop/               # btop config & DMS transparent theme
+├── cava/               # cava config & DMS transparent theme
+├── matugen/            # Matugen templates for live wallpaper sync
 ├── nvim/               # Neovim config
 ├── vscodium/           # VSCodium config
 ├── vesktop/            # Vesktop theme/config
