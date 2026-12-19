@@ -230,6 +230,7 @@ PKGS_CLI=(
     jq
     btop
     cava
+    cmatrix
     fastfetch
     matugen
     git

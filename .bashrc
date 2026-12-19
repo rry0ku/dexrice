@@ -235,3 +235,6 @@ push() {
 }
 
 # Added by Antigravity CLI installer
+
+# Wallpaper-synced cmatrix ("cyan" = ANSI color6, dynamically themed to your wallpaper primary color by DMS)
+alias cmatrix='cmatrix -C cyan'
