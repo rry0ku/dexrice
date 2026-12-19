@@ -56,9 +56,6 @@ hr() {
 }
 
 banner() {
-    if [[ -t 1 ]] && ! $DRY_RUN; then
-        clear || true
-    fi
     printf "\n"
     printf "${C_CYAN}┌──────────────────────────────────────────────────────────────┐${C_RESET}\n"
     printf "${C_CYAN}│${C_RESET}  ${C_BOLD}dexrice${C_RESET} ${C_DIM}— Hyprland (Lua) + Dank Material Shell Installer${C_RESET}    ${C_CYAN}│${C_RESET}\n"
@@ -102,7 +99,6 @@ NOCONFIRM=false
 SKIP_PACKAGES=false
 SKIP_CONFIGS=false
 SKIP_SERVICES=false
-NON_INTERACTIVE_MODE=false
 
 USE_WAYLAND=true
 USE_MEDIA=true
@@ -115,28 +111,45 @@ usage() {
     cat <<'EOF'
 Usage: ./install.sh [OPTIONS]
 
-Interactive installer for dexrice (Hyprland + Dank Material Shell on Arch Linux).
+CLI installer for dexrice (Hyprland + Dank Material Shell on Arch Linux).
 Installs essential packages and copies dotfiles into ~/.config (excluding personal/).
 
 Options:
   -y, --noconfirm      Non-interactive full setup (passes --noconfirm to pacman)
   -n, --dry-run        Preview what would be installed/copied without making changes
       --configs-only   Copy dotfiles only (skip package installation)
+      --packages-only  Install packages only (alias for --skip-configs)
       --skip-configs   Install packages only (skip copying dotfiles)
       --skip-services  Do not enable/restart user systemd services
+
+Package Group Flags:
+      --no-wayland     Skip Wayland / Hyprland, portals, screenshots & clipboard packages
+      --no-media       Skip Audio, PipeWire & GStreamer packages
+      --no-system      Skip XDG plumbing, auth, Bluetooth, power & filesystem packages
+      --no-cli         Skip Terminal, Fish, Starship, Neovim & CLI tool packages
+      --no-desktop     Skip Nautilus, archives, GVFS, GTK look & Wireshark packages
+      --no-fonts       Skip font packages
+
   -h, --help           Show this help message
 EOF
 }
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        -y|--noconfirm)   NOCONFIRM=true; NON_INTERACTIVE_MODE=true ;;
-        -n|--dry-run)     DRY_RUN=true; NON_INTERACTIVE_MODE=true ;;
-        --configs-only)   SKIP_PACKAGES=true; NON_INTERACTIVE_MODE=true ;;
-        --skip-configs)   SKIP_CONFIGS=true; NON_INTERACTIVE_MODE=true ;;
-        --skip-services)  SKIP_SERVICES=true ;;
-        -h|--help)        usage; exit 0 ;;
-        *)                err "Unknown option: $1"; usage; exit 1 ;;
+        -y|--noconfirm)    NOCONFIRM=true ;;
+        -n|--dry-run)      DRY_RUN=true ;;
+        --configs-only)    SKIP_PACKAGES=true ;;
+        --packages-only)   SKIP_CONFIGS=true ;;
+        --skip-configs)    SKIP_CONFIGS=true ;;
+        --skip-services)   SKIP_SERVICES=true ;;
+        --no-wayland)      USE_WAYLAND=false ;;
+        --no-media)        USE_MEDIA=false ;;
+        --no-system)       USE_SYSTEM=false ;;
+        --no-cli)          USE_CLI=false ;;
+        --no-desktop)      USE_DESKTOP=false ;;
+        --no-fonts)        USE_FONTS=false ;;
+        -h|--help)         usage; exit 0 ;;
+        *)                 err "Unknown option: $1"; usage; exit 1 ;;
     esac
     shift
 done
@@ -269,84 +282,7 @@ PKGS_FONTS=(
     otf-font-awesome
 )
 
-toggle_mark() {
-    if $1; then
-        printf "${C_GREEN}[x]${C_RESET}"
-    else
-        printf "${C_DIM}[ ]${C_RESET}"
-    fi
-}
-
-custom_menu() {
-    while true; do
-        banner
-        printf "  ${C_BOLD}Customize Installation${C_RESET} ${C_DIM}(type a number to toggle, Enter to continue)${C_RESET}\n\n"
-        printf "    1) %b  Wayland / Hyprland, portals, screenshots & clipboard (%d pkgs)\n" "$(toggle_mark $USE_WAYLAND)" "${#PKGS_WAYLAND[@]}"
-        printf "    2) %b  Audio, PipeWire & GStreamer (%d pkgs)\n" "$(toggle_mark $USE_MEDIA)" "${#PKGS_MEDIA[@]}"
-        printf "    3) %b  XDG plumbing, auth, Bluetooth, power & filesystems (%d pkgs)\n" "$(toggle_mark $USE_SYSTEM)" "${#PKGS_SYSTEM[@]}"
-        printf "    4) %b  Terminal, Fish, Starship, Neovim & CLI tools (%d pkgs)\n" "$(toggle_mark $USE_CLI)" "${#PKGS_CLI[@]}"
-        printf "    5) %b  Nautilus, archives, GVFS & GTK look (%d pkgs)\n" "$(toggle_mark $USE_DESKTOP)" "${#PKGS_DESKTOP[@]}"
-        printf "    6) %b  Fonts — JetBrainsMono Nerd, Noto, Emoji, FontAwesome (%d pkgs)\n" "$(toggle_mark $USE_FONTS)" "${#PKGS_FONTS[@]}"
-        printf "\n"
-        printf "    7) %b  Copy dexrice configs to ~/.config (excludes personal/)\n" "$(toggle_mark "$( $SKIP_CONFIGS && echo false || echo true )")"
-        printf "    8) %b  Enable PipeWire & restart Hyprland portals\n" "$(toggle_mark "$( $SKIP_SERVICES && echo false || echo true )")"
-        printf "\n"
-        printf "    ${C_GREEN}Enter${C_RESET}) Continue    ${C_DIM}q) Quit${C_RESET}\n\n"
-        printf "  ${C_CYAN}❯${C_RESET} "
-        local choice
-        read -r choice || exit 0
-        case "$choice" in
-            1) $USE_WAYLAND && USE_WAYLAND=false || USE_WAYLAND=true ;;
-            2) $USE_MEDIA   && USE_MEDIA=false   || USE_MEDIA=true ;;
-            3) $USE_SYSTEM  && USE_SYSTEM=false  || USE_SYSTEM=true ;;
-            4) $USE_CLI     && USE_CLI=false     || USE_CLI=true ;;
-            5) $USE_DESKTOP && USE_DESKTOP=false || USE_DESKTOP=true ;;
-            6) $USE_FONTS   && USE_FONTS=false   || USE_FONTS=true ;;
-            7) $SKIP_CONFIGS  && SKIP_CONFIGS=false  || SKIP_CONFIGS=true ;;
-            8) $SKIP_SERVICES && SKIP_SERVICES=false || SKIP_SERVICES=true ;;
-            "") break ;;
-            q|Q) printf "\n"; info "Cancelled."; exit 0 ;;
-        esac
-    done
-}
-
-main_menu() {
-    while true; do
-        banner
-        printf "  ${C_BOLD}Choose an option:${C_RESET}\n\n"
-        printf "    ${C_CYAN}1)${C_RESET} ${C_BOLD}Full Setup${C_RESET} ${C_GREEN}(Recommended)${C_RESET}\n"
-        printf "       ${C_DIM}Install all packages, copy configs (excl. personal/), & set up services${C_RESET}\n\n"
-        printf "    ${C_CYAN}2)${C_RESET} ${C_BOLD}Custom Setup${C_RESET}\n"
-        printf "       ${C_DIM}Pick which package groups, configs, and services to run${C_RESET}\n\n"
-        printf "    ${C_CYAN}3)${C_RESET} ${C_BOLD}Configs Only${C_RESET}\n"
-        printf "       ${C_DIM}Pure copy dotfiles into ~/.config with automatic backup (no pacman)${C_RESET}\n\n"
-        printf "    ${C_CYAN}4)${C_RESET} ${C_BOLD}Packages Only${C_RESET}\n"
-        printf "       ${C_DIM}Install essential Arch/Hyprland packages without touching ~/.config${C_RESET}\n\n"
-        printf "    ${C_CYAN}5)${C_RESET} ${C_BOLD}Dry Run Preview${C_RESET}\n"
-        printf "       ${C_DIM}See what would be installed and copied without changing anything${C_RESET}\n\n"
-        printf "    ${C_DIM}q) Quit${C_RESET}\n\n"
-        printf "  ${C_CYAN}❯${C_RESET} Select [1-5, default 1]: "
-
-        local choice
-        read -r choice || exit 0
-        choice="${choice:-1}"
-        case "$choice" in
-            1) break ;;
-            2) custom_menu; break ;;
-            3) SKIP_PACKAGES=true; break ;;
-            4) SKIP_CONFIGS=true; break ;;
-            5) DRY_RUN=true; break ;;
-            q|Q) printf "\n"; info "Cancelled."; exit 0 ;;
-            *) warn "Invalid selection: $choice"; sleep 1 ;;
-        esac
-    done
-}
-
-if ! $NON_INTERACTIVE_MODE && [[ -t 0 && -t 1 ]]; then
-    main_menu
-else
-    banner
-fi
+banner
 
 ALL_PKGS=()
 $USE_WAYLAND && ALL_PKGS+=("${PKGS_WAYLAND[@]}")

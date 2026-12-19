@@ -46,11 +46,29 @@ curl -fsSL https://raw.githubusercontent.com/rry0ku/dexrice/main/install.sh | ba
 ```bash
 git clone https://github.com/rry0ku/dexrice.git ~/dexrice
 cd ~/dexrice
-./install.sh                  # Interactive TUI menu
-# ./install.sh --dry-run      # Preview changes without modifying anything
-# ./install.sh -y             # Non-interactive (--noconfirm)
-# ./install.sh --skip-configs # Install packages only
+./install.sh                  # Full setup (prompts before installing/copying)
+./install.sh --dry-run        # Preview changes without modifying anything
+./install.sh -y               # Unattended full setup (--noconfirm)
+./install.sh --configs-only   # Copy dotfiles only (skip pacman)
+./install.sh --packages-only  # Install packages only (skip copying dotfiles)
 ```
+
+### CLI Flags
+
+| Flag | Description |
+| :--- | :--- |
+| `-y`, `--noconfirm` | Non-interactive full setup (auto-accepts prompts and passes `--noconfirm` to `pacman`) |
+| `-n`, `--dry-run` | Preview what would be installed and copied without making changes |
+| `--configs-only` | Copy dotfiles only (skip package installation) |
+| `--packages-only`, `--skip-configs` | Install packages only (skip copying dotfiles) |
+| `--skip-services` | Do not enable/restart user systemd services |
+| `--no-wayland` | Skip Wayland / Hyprland, portals, screenshots & clipboard packages |
+| `--no-media` | Skip Audio, PipeWire & GStreamer packages |
+| `--no-system` | Skip XDG plumbing, auth, Bluetooth, power & filesystem packages |
+| `--no-cli` | Skip Terminal, Fish, Starship, Neovim & CLI tool packages |
+| `--no-desktop` | Skip Nautilus, archives, GVFS, GTK look & Wireshark packages |
+| `--no-fonts` | Skip font packages |
+| `-h`, `--help` | Show help message |
 
 Existing configs are automatically backed up to `~/.config-backup-<timestamp>/` before copying.
 
