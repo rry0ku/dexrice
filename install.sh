@@ -196,7 +196,6 @@ PKGS_SYSTEM=(
     shared-mime-info
     libnotify
     polkit-gnome
-    polkit-kde-agent
     gnome-keyring
     libsecret
     brightnessctl
@@ -213,7 +212,6 @@ PKGS_SYSTEM=(
     dosfstools
     qt5-wayland
     qt6-wayland
-    qt6ct
     kvantum
 )
 
@@ -233,6 +231,7 @@ PKGS_CLI=(
     btop
     cava
     fastfetch
+    matugen
     git
     github-cli
     curl
@@ -258,6 +257,7 @@ PKGS_DESKTOP=(
     gvfs-mtp
     gvfs-smb
     nwg-look
+    wireshark-qt
 )
 
 PKGS_FONTS=(
@@ -439,6 +439,12 @@ else
             warn "Skipped package installation."
         fi
     fi
+
+    if ! $DRY_RUN && getent group wireshark >/dev/null 2>&1 && ! id -nG "$USER" | grep -qw wireshark; then
+        sudo usermod -aG wireshark "$USER" \
+            && ok "Added $USER to the wireshark group." \
+            || warn "Could not add $USER to the wireshark group."
+    fi
 fi
 
 step_header 2 3 "Dotfiles (excluding personal/)"
@@ -547,7 +553,7 @@ else
         ok "Updated XDG user directories."
     fi
 
-    if systemctl --user status >/dev/null 2>&1; then
+    if systemctl --user list-units >/dev/null 2>&1; then
         for svc in pipewire.service pipewire-pulse.service wireplumber.service; do
             if systemctl --user list-unit-files "$svc" >/dev/null 2>&1; then
                 systemctl --user enable --now "$svc" >/dev/null 2>&1 || warn "Could not enable $svc"
