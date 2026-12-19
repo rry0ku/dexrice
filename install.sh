@@ -231,6 +231,7 @@ PKGS_CLI=(
     zoxide
     jq
     btop
+    cava
     fastfetch
     git
     github-cli
@@ -487,9 +488,12 @@ else
     if $PROCEED_CONFIGS; then
         CONFIG_DIRS=(
             fastfetch
+            btop
+            cava
             fish
             hypr
             kitty
+            matugen
             nvim
             pipewire
             vesktop

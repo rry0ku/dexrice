@@ -1,0 +1,85 @@
+# DMS + Matugen Transparent Theme for btop
+
+# Main background, empty for terminal transparency
+theme[main_bg]=""
+
+# Main text color
+theme[main_fg]="#dde8e3"
+
+# Title color for boxes
+theme[title]="#9dd1c3"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#dbf5ff"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#295b50"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#b9eedf"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#6d7874"
+
+# Color of text appearing on top of graphs
+theme[graph_text]="#a2aea9"
+
+# Background color of the percentage meters
+theme[meter_bg]="#1e2825"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph and details status text
+theme[proc_misc]="#b1ccc4"
+
+# Box outline colors
+theme[cpu_box]="#9dd1c3"
+theme[mem_box]="#b1ccc4"
+theme[net_box]="#dbf5ff"
+theme[proc_box]="#6d7874"
+
+# Box divider line and small boxes line color
+theme[div_line]="#404a47"
+
+# Temperature graph colors
+theme[temp_start]="#b1ccc4"
+theme[temp_mid]="#dbf5ff"
+theme[temp_end]="#fa746f"
+
+# CPU graph colors
+theme[cpu_start]="#9dd1c3"
+theme[cpu_mid]="#b1ccc4"
+theme[cpu_end]="#dbf5ff"
+
+# Mem/Disk free meter
+theme[free_start]="#28403a"
+theme[free_mid]="#b1ccc4"
+theme[free_end]="#9dd1c3"
+
+# Mem/Disk cached meter
+theme[cached_start]="#b6ebfd"
+theme[cached_mid]="#dbf5ff"
+theme[cached_end]="#9dd1c3"
+
+# Mem/Disk available meter
+theme[available_start]="#295b50"
+theme[available_mid]="#9dd1c3"
+theme[available_end]="#dbf5ff"
+
+# Mem/Disk used meter
+theme[used_start]="#9dd1c3"
+theme[used_mid]="#dbf5ff"
+theme[used_end]="#fa746f"
+
+# Download graph colors
+theme[download_start]="#9dd1c3"
+theme[download_mid]="#b1ccc4"
+theme[download_end]="#dbf5ff"
+
+# Upload graph colors
+theme[upload_start]="#dbf5ff"
+theme[upload_mid]="#b1ccc4"
+theme[upload_end]="#9dd1c3"
+
+# Process box color gradient for threads, mem and cpu usage
+theme[process_start]="#9dd1c3"
+theme[process_mid]="#b1ccc4"
+theme[process_end]="#dbf5ff"

@@ -1,11 +1,15 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
-        "type": "auto",
+        "type": "file",
+        "source": "~/.config/fastfetch/logo.txt",
+        "color": {
+            "1": "38;2;132;214;194"
+        },
         "padding": {
             "top": 2,
-            "left": 1,
-            "right": 3
+            "left": 2,
+            "right": 4
         }
     },
     "display": {
@@ -14,113 +18,82 @@
     "modules": [
         {
             "type": "custom",
-            "format": "\u001b[90m┌────────────────────Hardware────────────────────┐"
+            "format": "\u001b[38;2;137;147;143m┌────────────────────Hardware────────────────────┐"
         },
         {
             "type": "host",
             "key": "󰌢 PC",
-            "keyColor": "green"
+            "keyColor": "38;2;132;214;194"
         },
         {
             "type": "cpu",
             "key": " ├─  ",
-            "keyColor": "green"
+            "keyColor": "38;2;132;214;194"
         },
         {
             "type": "gpu",
             "key": " ├─ 󰍹 ",
-            "keyColor": "green"
+            "keyColor": "38;2;132;214;194"
         },
         {
             "type": "memory",
             "key": " ├─ 󰑭 ",
-            "keyColor": "green"
+            "keyColor": "38;2;132;214;194"
         },
         {
             "type": "disk",
             "key": " └─ 󰋊 ",
-            "keyColor": "green",
+            "keyColor": "38;2;132;214;194",
             "folders": "/"
         },
         {
             "type": "custom",
-            "format": "\u001b[90m└────────────────────────────────────────────────┘"
+            "format": "\u001b[38;2;137;147;143m└────────────────────────────────────────────────┘"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[90m┌────────────────────Software────────────────────┐"
+            "format": "\u001b[38;2;137;147;143m┌────────────────────Software────────────────────┐"
         },
         {
             "type": "os",
-            "key": "󰣇 OS",
-            "keyColor": "yellow"
+            "key": "力 OS",
+            "keyColor": "38;2;177;204;196"
         },
         {
             "type": "kernel",
-            "key": " ├─  ",
-            "keyColor": "yellow"
-        },
-        {
-            "type": "bios",
-            "key": " ├─ 󰍛 ",
-            "keyColor": "yellow"
-        },
-        {
-            "type": "packages",
-            "key": " ├─ 󰏖 ",
-            "keyColor": "yellow"
-        },
-        {
-            "type": "shell",
-            "key": " └─  ",
-            "keyColor": "yellow"
-        },
-        "break",
-        {
-            "type": "lm",
-            "key": " │  󰌾 ",
-            "keyColor": "blue"
-        },
-        {
-            "type": "wm",
-            "key": " ├─  ",
-            "keyColor": "blue"
-        },
-        {
-            "type": "terminal",
-            "key": " └─  ",
-            "keyColor": "blue"
+            "key": " └─  ",
+            "keyColor": "38;2;177;204;196"
         },
         {
             "type": "custom",
-            "format": "\u001b[90m└────────────────────────────────────────────────┘"
+            "format": "\u001b[38;2;137;147;143m└────────────────────────────────────────────────┘"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[90m┌───────────────Uptime / Age / DT────────────────┐"
+            "format": "\u001b[38;2;137;147;143m┌───────────────Uptime / Age / DT────────────────┐"
         },
         {
             "type": "command",
             "key": "  >  OS Age  ",
-            "keyColor": "magenta",
+            "keyColor": "38;2;132;214;194",
             "text": "birth=$(stat -c %W / 2>/dev/null); if [ -z \"$birth\" ] || [ \"$birth\" -le 0 ]; then birth=$(date -d \"$(awk 'NR==1{print $1}' /var/log/pacman.log | tr -d '[]')\" +%s); fi; echo \"$(( ($(date +%s) - birth) / 86400 )) days\""
         },
         {
             "type": "uptime",
             "key": "  >  Uptime  ",
-            "keyColor": "magenta"
+            "keyColor": "38;2;132;214;194"
         },
         {
             "type": "datetime",
             "key": "  >  DateTime",
-            "keyColor": "magenta",
+            "keyColor": "38;2;132;214;194",
             "format": "{year}-{month-pretty}-{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty}"
         },
         {
             "type": "custom",
-            "format": "\u001b[90m└────────────────────────────────────────────────┘"
+            "format": "\u001b[38;2;137;147;143m└────────────────────────────────────────────────┘"
         },
         "break",
         {
