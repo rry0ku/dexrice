@@ -128,7 +128,7 @@ Package Group Flags:
       --no-media       Skip Audio, PipeWire & GStreamer packages
       --no-system      Skip XDG plumbing, SDDM, Qt6, auth, Bluetooth, power & filesystem packages
       --no-cli         Skip Terminal, Fish, Starship, Neovim & CLI tool packages
-      --no-desktop     Skip Nautilus, archives, GVFS, GTK look & Wireshark packages
+      --no-desktop     Skip Nautilus, archives, GVFS, Firefox, LibreOffice & Wireshark packages
       --no-fonts       Skip font packages
 
   -h, --help           Show this help message
@@ -285,6 +285,7 @@ PKGS_DESKTOP=(
   gvfs-smb
   nwg-look
   firefox
+  libreoffice-fresh
   wireshark-qt
 )
 

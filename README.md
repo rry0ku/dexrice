@@ -69,7 +69,7 @@ cd ~/dexrice
 | `--no-media` | Skip Audio, PipeWire & GStreamer packages |
 | `--no-system` | Skip XDG plumbing, SDDM, Qt6, auth, Bluetooth, power & filesystem packages |
 | `--no-cli` | Skip Terminal, Fish, Starship, Neovim & CLI tool packages |
-| `--no-desktop` | Skip Nautilus, archives, GVFS, GTK look & Wireshark packages |
+| `--no-desktop` | Skip Nautilus, archives, GVFS, Firefox, LibreOffice & Wireshark packages |
 | `--no-fonts` | Skip font packages |
 | `-h`, `--help` | Show help message |
 
