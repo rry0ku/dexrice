@@ -190,6 +190,7 @@ dexrice/
 ├── fastfetch/          # Fastfetch config
 ├── pipewire/           # PipeWire audio config
 ├── icons/              # Custom icons
+├── sddm/               # SDDM 'sword' login theme
 ├── backgrounds/        # Wallpapers
 └── personal/           # Personal helper scripts & configs
 ```
