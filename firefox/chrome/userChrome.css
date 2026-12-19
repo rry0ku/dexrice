@@ -1,0 +1,62 @@
+/* Minimal Frosted-Glass Firefox Theme */
+
+:root,
+#main-window,
+#navigator-toolbox,
+#nav-bar,
+#PersonalToolbar,
+#TabsToolbar,
+#browser,
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserContainer {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#main-window {
+  background-color: rgba(12, 12, 14, 0.72) !important;
+}
+
+/* Hide window controls (Hyprland tiling) */
+.titlebar-buttonbox-container,
+.titlebar-spacer {
+  display: none !important;
+}
+
+/* Hide tab bar when only one tab is open */
+#tabbrowser-tabs:has(tab:only-of-type),
+#TabsToolbar:has(#tabbrowser-tabs tab:only-of-type) {
+  visibility: collapse !important;
+}
+
+/* Minimal navbar & URL bar */
+#nav-bar {
+  padding: 4px 6px !important;
+  min-height: 36px !important;
+}
+
+#urlbar-background {
+  background-color: rgba(20, 20, 24, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+
+#urlbar[focused="true"] #urlbar-background {
+  background-color: rgba(16, 16, 20, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Hide clutter buttons in navbar */
+#reload-button,
+#stop-button,
+#home-button,
+#star-button-box,
+#page-action-buttons,
+#tracking-protection-icon-container,
+#identity-box {
+  display: none !important;
+}

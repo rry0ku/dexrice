@@ -189,6 +189,7 @@ dexrice/
 ├── nvim/               # Neovim config
 ├── vscodium/           # VSCodium config
 ├── vesktop/            # Vesktop theme/config
+├── firefox/            # Firefox minimal frosted-glass theme (userChrome/userContent)
 ├── fastfetch/          # Fastfetch config
 ├── pipewire/           # PipeWire audio config
 ├── icons/              # Custom icons

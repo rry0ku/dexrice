@@ -1,0 +1,21 @@
+/* Transparent Frosted-Glass New Tab Page */
+
+@-moz-document url("about:home"), url("about:newtab"), url("about:blank") {
+  html,
+  body {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  .search-wrapper .search-handoff-button,
+  .search-wrapper input {
+    background-color: rgba(45, 45, 55, 0.65) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: none !important;
+  }
+
+  .personalize-button {
+    background-color: rgba(30, 30, 36, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+}

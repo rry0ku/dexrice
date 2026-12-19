@@ -478,6 +478,24 @@ else
       deploy_item "$SCRIPT_DIR/backgrounds" "$HOME/Pictures/Wallpapers"
     fi
 
+    if [[ -d "$SCRIPT_DIR/firefox" ]]; then
+      FF_PROFILE=""
+      for ff_base in "$CONFIG_HOME/mozilla/firefox" "$HOME/.mozilla/firefox"; do
+        for cand in "$ff_base"/*.default-release "$ff_base"/*.default; do
+          if [[ -d "$cand" ]]; then
+            FF_PROFILE="$cand"
+            break 2
+          fi
+        done
+      done
+      if [[ -n "$FF_PROFILE" ]]; then
+        deploy_item "$SCRIPT_DIR/firefox/user.js" "$FF_PROFILE/user.js"
+        deploy_item "$SCRIPT_DIR/firefox/chrome" "$FF_PROFILE/chrome"
+      else
+        warn "No Firefox profile found — launch Firefox once, then re-run with --configs-only to apply firefox/ theme."
+      fi
+    fi
+
     if [[ -f "$SCRIPT_DIR/dms/dms-settings.tar.gz" ]]; then
       if command -v dms >/dev/null 2>&1; then
         if $DRY_RUN; then
