@@ -30,6 +30,8 @@
 
 ## Quick Start (Fresh Arch Install)
 
+> **Note:** A fresh Arch Linux (or Arch-based) install is recommended to avoid package/config conflicts with existing desktop environments.
+
 ### One-line install
 
 ```bash
