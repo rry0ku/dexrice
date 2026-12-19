@@ -99,6 +99,7 @@ NOCONFIRM=false
 SKIP_PACKAGES=false
 SKIP_CONFIGS=false
 SKIP_SERVICES=false
+SKIP_SDDM=false
 
 USE_WAYLAND=true
 USE_MEDIA=true
@@ -120,6 +121,7 @@ Options:
       --packages-only  Install packages only (alias for --skip-configs)
       --skip-configs   Install packages only (skip copying dotfiles)
       --skip-services  Do not enable/restart user systemd services
+      --no-sddm        Skip installing the qylock 'sword' SDDM theme
 
 Package Group Flags:
       --no-wayland     Skip Wayland / Hyprland, portals, screenshots & clipboard packages
@@ -141,6 +143,7 @@ while [[ $# -gt 0 ]]; do
   --packages-only) SKIP_CONFIGS=true ;;
   --skip-configs) SKIP_CONFIGS=true ;;
   --skip-services) SKIP_SERVICES=true ;;
+  --no-sddm) SKIP_SDDM=true ;;
   --no-wayland) USE_WAYLAND=false ;;
   --no-media) USE_MEDIA=false ;;
   --no-system) USE_SYSTEM=false ;;
@@ -230,6 +233,11 @@ PKGS_SYSTEM=(
   dosfstools
   qt5-wayland
   qt6-wayland
+  qt6-declarative
+  qt6-5compat
+  qt6-multimedia
+  qt6-multimedia-ffmpeg
+  sddm
   kvantum
 )
 
@@ -514,6 +522,32 @@ else
   else
     warn "No active systemd user session — skipping user service activation."
   fi
+fi
+
+if $SKIP_SDDM; then
+  dim "Skipped SDDM theme setup."
+elif $DRY_RUN; then
+  info "[dry-run] Would install qylock 'sword' SDDM theme to /usr/share/sddm/themes/sword"
+elif ! command -v git >/dev/null 2>&1; then
+  warn "git not found — skipping qylock 'sword' SDDM theme."
+else
+  info "Installing qylock 'sword' SDDM theme..."
+  SDDM_TMP="$(mktemp -d)"
+  trap 'rm -rf "${SDDM_TMP:-}"' EXIT
+  if git clone --depth 1 --filter=blob:none --sparse https://github.com/Darkkal44/qylock.git "$SDDM_TMP" >/dev/null 2>&1 &&
+    git -C "$SDDM_TMP" sparse-checkout set themes/sword >/dev/null 2>&1 &&
+    [[ -d "$SDDM_TMP/themes/sword" ]]; then
+    sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d
+    sudo rm -rf /usr/share/sddm/themes/sword
+    sudo cp -r "$SDDM_TMP/themes/sword" /usr/share/sddm/themes/sword
+    printf "[Theme]\nCurrent=sword\n" | sudo tee /etc/sddm.conf.d/theme.conf >/dev/null
+    sudo systemctl enable sddm.service >/dev/null 2>&1 || true
+    ok "Installed and enabled qylock 'sword' SDDM theme."
+  else
+    warn "Could not download qylock 'sword' SDDM theme."
+  fi
+  rm -rf "$SDDM_TMP"
+  SDDM_TMP=""
 fi
 
 printf "\n"

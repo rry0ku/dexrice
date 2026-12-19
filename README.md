@@ -62,6 +62,7 @@ cd ~/dexrice
 | `--configs-only` | Copy dotfiles only (skip package installation) |
 | `--packages-only`, `--skip-configs` | Install packages only (skip copying dotfiles) |
 | `--skip-services` | Do not enable/restart user systemd services |
+| `--no-sddm` | Skip installing the qylock `sword` SDDM theme |
 | `--no-wayland` | Skip Wayland / Hyprland, portals, screenshots & clipboard packages |
 | `--no-media` | Skip Audio, PipeWire & GStreamer packages |
 | `--no-system` | Skip XDG plumbing, auth, Bluetooth, power & filesystem packages |
