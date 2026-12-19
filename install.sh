@@ -121,12 +121,12 @@ Options:
       --packages-only  Install packages only (alias for --skip-configs)
       --skip-configs   Install packages only (skip copying dotfiles)
       --skip-services  Do not enable/restart user systemd services
-      --no-sddm        Skip installing the qylock 'sword' SDDM theme
+      --no-sddm        Skip installing the bundled 'sword' SDDM theme
 
 Package Group Flags:
-      --no-wayland     Skip Wayland / Hyprland, portals, screenshots & clipboard packages
+      --no-wayland     Skip Wayland / Hyprland, DMS (dux-shell), portals, screenshots & clipboard packages
       --no-media       Skip Audio, PipeWire & GStreamer packages
-      --no-system      Skip XDG plumbing, auth, Bluetooth, power & filesystem packages
+      --no-system      Skip XDG plumbing, SDDM, Qt6, auth, Bluetooth, power & filesystem packages
       --no-cli         Skip Terminal, Fish, Starship, Neovim & CLI tool packages
       --no-desktop     Skip Nautilus, archives, GVFS, GTK look & Wireshark packages
       --no-fonts       Skip font packages
