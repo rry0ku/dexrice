@@ -7,7 +7,7 @@ return {
 			client = "neovim",
 		},
 		display = {
-			theme = "catppuccin",
+			theme = "default",
 		},
 	},
 }

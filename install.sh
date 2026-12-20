@@ -13,14 +13,23 @@ if [[ -z "${BASH_SOURCE[0]:-}" || ! -d "$(cd -- "$(dirname -- "${BASH_SOURCE[0]:
   fi
   if ! command -v git >/dev/null 2>&1; then
     printf "Installing git...\n"
-    sudo pacman -Syu --needed --noconfirm git
+    sudo pacman -Syu --needed --noconfirm git || {
+      printf "Could not install git. Install it manually and re-run.\n" >&2
+      exit 1
+    }
   fi
   if [[ -d "$REPO_DIR/.git" ]]; then
     printf "Updating existing repo at %s...\n" "$REPO_DIR"
     git -C "$REPO_DIR" pull --ff-only || true
+  elif [[ -n "$(ls -A "$REPO_DIR" 2>/dev/null)" ]]; then
+    printf "%s exists and is not a dexrice git repo. Move it, or set DEXRICE_DIR to another path.\n" "$REPO_DIR" >&2
+    exit 1
   else
     printf "Cloning dexrice into %s...\n" "$REPO_DIR"
-    git clone --depth 1 "$REPO_URL" "$REPO_DIR"
+    git clone --depth 1 "$REPO_URL" "$REPO_DIR" || {
+      printf "Could not clone %s (check your network).\n" "$REPO_URL" >&2
+      exit 1
+    }
   fi
   if { : </dev/tty; } 2>/dev/null; then
     exec bash "$REPO_DIR/install.sh" "$@" </dev/tty
@@ -138,7 +147,7 @@ EOF
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-  -y | --noconfirm) NOCONFIRM=true ;;
+  -y | --yes | --noconfirm) NOCONFIRM=true ;;
   -n | --dry-run) DRY_RUN=true ;;
   --configs-only) SKIP_PACKAGES=true ;;
   --packages-only) SKIP_CONFIGS=true ;;
@@ -317,6 +326,75 @@ PKGS_FONTS=(
   otf-font-awesome
 )
 
+# Wait for another package manager (PackageKit, pamac, a running pacman) to release
+# the database lock; remove the lock only if it is stale (no process holds it).
+wait_for_pacman_lock() {
+  local waited=0
+  while [[ -e /var/lib/pacman/db.lck ]] && pgrep -x 'pacman|pamac|pamac-daemon|packagekitd' >/dev/null 2>&1; do
+    ((waited == 0)) && warn "Another package manager is running — waiting for it to finish..."
+    sleep 3
+    waited=$((waited + 3))
+    if ((waited >= 180)); then
+      warn "Package database still locked after 3 minutes."
+      break
+    fi
+  done
+  if [[ -e /var/lib/pacman/db.lck ]] && ! pgrep -x 'pacman|pamac|pamac-daemon|packagekitd' >/dev/null 2>&1; then
+    warn "Removing stale pacman lock (/var/lib/pacman/db.lck)."
+    sudo rm -f /var/lib/pacman/db.lck || true
+  fi
+  return 0
+}
+
+# Full system update. On failure (commonly an out-of-date keyring on an old ISO),
+# refresh the keyrings and retry once.
+system_update() {
+  local args=(-Syu)
+  if $NOCONFIRM; then
+    args+=(--noconfirm --ask 4)
+  fi
+  wait_for_pacman_lock
+  if sudo pacman "${args[@]}"; then
+    return 0
+  fi
+  warn "System update failed — refreshing keyrings and retrying once..."
+  local keyrings=(archlinux-keyring)
+  if pacman -Qq cachyos-keyring >/dev/null 2>&1; then
+    keyrings+=(cachyos-keyring)
+  fi
+  wait_for_pacman_lock
+  sudo pacman -Sy --needed --noconfirm "${keyrings[@]}" || true
+  sudo pacman "${args[@]}"
+}
+
+# Install packages in one transaction; if that fails, retry one by one so a single
+# bad or conflicting package cannot block everything else. Always returns 0.
+install_packages() {
+  local args=(-S --needed)
+  if $NOCONFIRM; then
+    args+=(--noconfirm --ask 4)
+  fi
+  wait_for_pacman_lock
+  if sudo pacman "${args[@]}" "$@"; then
+    INSTALLED_COUNT=$#
+    return 0
+  fi
+  warn "Bulk install failed — retrying package by package..."
+  local p failed=()
+  for p in "$@"; do
+    wait_for_pacman_lock
+    if sudo pacman "${args[@]}" "$p"; then
+      INSTALLED_COUNT=$((INSTALLED_COUNT + 1))
+    else
+      failed+=("$p")
+    fi
+  done
+  if ((${#failed[@]} > 0)); then
+    warn "Could not install: ${failed[*]}"
+  fi
+  return 0
+}
+
 banner
 
 ALL_PKGS=()
@@ -395,29 +473,20 @@ else
     if $DRY_RUN; then
       info "[dry-run] Would run system update and install ${#TO_INSTALL[@]} package(s)."
     elif ask_yes_no "Install these ${#TO_INSTALL[@]} package(s) now?" "y"; then
-      PACMAN_ARGS=(-S --needed)
-      if $NOCONFIRM; then
-        # --ask 4 auto-answers "yes" to "Remove <pkg>? [y/N]" conflict prompts
-        # (e.g. jack2 vs pipewire-jack), which --noconfirm alone answers "no".
-        PACMAN_ARGS+=(--noconfirm --ask 4)
+      FREE_KB="$(df --output=avail -k / 2>/dev/null | tail -n 1 | tr -d ' ' || true)"
+      if [[ "$FREE_KB" =~ ^[0-9]+$ ]] && ((FREE_KB < 10 * 1024 * 1024)); then
+        warn "Less than 10 GiB free on / — the install (LibreOffice, fonts, DMS) may run out of space."
       fi
 
       info "Updating system packages first..."
-      if $NOCONFIRM; then
-        UPDATE_CMD=(sudo pacman -Syu --noconfirm --ask 4)
-      else
-        UPDATE_CMD=(sudo pacman -Syu)
-      fi
-      if ! "${UPDATE_CMD[@]}"; then
+      if ! system_update; then
         err "System update failed (check your network/mirrors). Aborting to avoid a partial upgrade."
         exit 1
       fi
 
-      if sudo pacman "${PACMAN_ARGS[@]}" "${TO_INSTALL[@]}"; then
-        INSTALLED_COUNT=${#TO_INSTALL[@]}
+      install_packages "${TO_INSTALL[@]}"
+      if ((INSTALLED_COUNT > 0)); then
         ok "Installed ${INSTALLED_COUNT} package(s)."
-      else
-        warn "pacman reported errors — some packages may not be installed. Continuing with the rest of the setup."
       fi
     else
       warn "Skipped package installation."
@@ -447,26 +516,34 @@ else
       if $DRY_RUN; then
         dim "[dry-run] backup  $target -> $BACKUP_DIR/$rel"
       else
-        mkdir -p "$(dirname "$BACKUP_DIR/$rel")"
-        mv "$target" "$BACKUP_DIR/$rel"
-        BACKUP_CREATED=true
+        if mkdir -p "$(dirname "$BACKUP_DIR/$rel")" && mv "$target" "$BACKUP_DIR/$rel"; then
+          BACKUP_CREATED=true
+        else
+          return 1
+        fi
       fi
     fi
+    return 0
   }
 
+  # Never aborts the script: a failure on one item is reported and skipped.
   deploy_item() {
     local src="$1"
     local dst="$2"
     [[ -e "$src" ]] || return 0
-    backup_if_exists "$dst"
+    if ! backup_if_exists "$dst"; then
+      warn "Could not back up $dst — skipping $(basename "$src")"
+      return 0
+    fi
     if $DRY_RUN; then
       info "[dry-run] copy    $(basename "$src") -> $dst"
-    else
-      mkdir -p "$(dirname "$dst")"
-      cp -a "$src" "$dst"
-      ((COPIED_COUNT += 1))
+    elif mkdir -p "$(dirname "$dst")" && cp -a "$src" "$dst"; then
+      COPIED_COUNT=$((COPIED_COUNT + 1))
       ok "Copied $(basename "$src") -> $dst"
+    else
+      warn "Failed to copy $(basename "$src") -> $dst"
     fi
+    return 0
   }
 
   PROCEED_CONFIGS=true
@@ -505,14 +582,39 @@ else
       done
     fi
 
+    # Merge (never replace) so wallpapers the user already has are kept in place.
     if [[ -d "$SCRIPT_DIR/backgrounds" ]]; then
-      deploy_item "$SCRIPT_DIR/backgrounds" "$HOME/Pictures/Wallpapers"
+      if $DRY_RUN; then
+        info "[dry-run] merge   backgrounds -> $HOME/Pictures/Wallpapers (existing files kept)"
+      elif mkdir -p "$HOME/Pictures/Wallpapers" && cp -an "$SCRIPT_DIR/backgrounds/." "$HOME/Pictures/Wallpapers/"; then
+        COPIED_COUNT=$((COPIED_COUNT + 1))
+        ok "Merged backgrounds -> $HOME/Pictures/Wallpapers"
+      else
+        warn "Could not copy wallpapers to $HOME/Pictures/Wallpapers"
+      fi
     fi
 
     if [[ -d "$SCRIPT_DIR/firefox" ]]; then
+      # Prefer the profile Firefox itself marks as default; fall back to a glob.
       find_ff_profile() {
-        for ff_base in "$CONFIG_HOME/mozilla/firefox" "$HOME/.mozilla/firefox"; do
-          for cand in "$ff_base"/*.default-release "$ff_base"/*.default; do
+        local base def cand
+        for base in "$CONFIG_HOME/mozilla/firefox" "$HOME/.mozilla/firefox"; do
+          [[ -d "$base" ]] || continue
+          def=""
+          if [[ -f "$base/installs.ini" ]]; then
+            def="$(awk -F= '$1=="Default"{print $2; exit}' "$base/installs.ini" 2>/dev/null || true)"
+          fi
+          if [[ -z "$def" && -f "$base/profiles.ini" ]]; then
+            def="$(awk -F= '/^\[Install/{f=1;next} /^\[/{f=0} f && $1=="Default"{print $2; exit}' "$base/profiles.ini" 2>/dev/null || true)"
+          fi
+          if [[ -n "$def" ]]; then
+            [[ "$def" == /* ]] || def="$base/$def"
+            if [[ -d "$def" ]]; then
+              printf '%s\n' "$def"
+              return 0
+            fi
+          fi
+          for cand in "$base"/*.default-release "$base"/*.default; do
             if [[ -d "$cand" ]]; then
               printf '%s\n' "$cand"
               return 0
@@ -525,7 +627,7 @@ else
       FF_PROFILE="$(find_ff_profile || true)"
       if [[ -z "$FF_PROFILE" ]] && ! $DRY_RUN && command -v firefox >/dev/null 2>&1; then
         info "Initializing default Firefox profile headlessly..."
-        timeout 20 firefox --headless --first-startup >/dev/null 2>&1 || true
+        timeout -k 5 20 firefox --headless --first-startup >/dev/null 2>&1 || true
         FF_PROFILE="$(find_ff_profile || true)"
       fi
 
@@ -544,7 +646,7 @@ else
         if $DRY_RUN; then
           info "[dry-run] restore DMS settings from dms/dms-settings.tar.gz"
         else
-          dms backup restore "$SCRIPT_DIR/dms/dms-settings.tar.gz" &&
+          timeout 120 dms backup restore "$SCRIPT_DIR/dms/dms-settings.tar.gz" &&
             ok "Restored DMS settings backup." ||
             warn "Could not restore DMS settings automatically."
         fi
@@ -563,8 +665,8 @@ if $SKIP_SERVICES || $DRY_RUN; then
   dim "Skipped service setup."
 else
   if command -v xdg-user-dirs-update >/dev/null 2>&1; then
-    xdg-user-dirs-update
-    ok "Updated XDG user directories."
+    xdg-user-dirs-update && ok "Updated XDG user directories." ||
+      warn "xdg-user-dirs-update failed (non-fatal)."
   fi
 
   if systemctl --user list-units >/dev/null 2>&1; then
@@ -593,13 +695,24 @@ elif $DRY_RUN; then
   info "[dry-run] Would copy sddm/sword -> /usr/share/sddm/themes/sword and enable sddm"
 else
   info "Installing 'sword' SDDM theme..."
-  sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d
-  sudo rm -rf /usr/share/sddm/themes/sword
-  sudo cp -r "$SCRIPT_DIR/sddm/sword" /usr/share/sddm/themes/sword
-  printf "[Theme]\nCurrent=sword\n" | sudo tee /etc/sddm.conf.d/theme.conf >/dev/null
-  sudo systemctl enable --force sddm.service >/dev/null 2>&1 ||
-    warn "Could not enable sddm.service — run: sudo systemctl enable --force sddm"
-  ok "Installed and enabled 'sword' SDDM theme."
+  install_sddm_theme() {
+    sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d &&
+      sudo rm -rf /usr/share/sddm/themes/sword &&
+      sudo cp -r "$SCRIPT_DIR/sddm/sword" /usr/share/sddm/themes/sword &&
+      printf "[Theme]\nCurrent=sword\n" | sudo tee /etc/sddm.conf.d/theme.conf >/dev/null
+  }
+  if install_sddm_theme; then
+    ok "Installed 'sword' SDDM theme."
+    if systemctl cat sddm.service >/dev/null 2>&1; then
+      sudo systemctl enable --force sddm.service >/dev/null 2>&1 &&
+        ok "Enabled sddm.service." ||
+        warn "Could not enable sddm.service — run: sudo systemctl enable --force sddm"
+    else
+      warn "sddm is not installed — theme copied, but sddm.service was not enabled."
+    fi
+  else
+    warn "Could not install the 'sword' SDDM theme (see errors above)."
+  fi
 fi
 
 printf "\n"
