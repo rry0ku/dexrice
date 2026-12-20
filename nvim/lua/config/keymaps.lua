@@ -37,6 +37,20 @@ vim.keymap.set("n", "<leader>r", function()
 		python = string.format("python3 %s; %s", vim.fn.shellescape(file), shell),
 		c = string.format("gcc %s -o /tmp/%s && /tmp/%s; %s", vim.fn.shellescape(file), name, name, shell),
 		cpp = string.format("g++ %s -o /tmp/%s && /tmp/%s; %s", vim.fn.shellescape(file), name, name, shell),
+		rust = (function()
+			local manifest = vim.fn.findfile("Cargo.toml", vim.fn.expand("%:p:h") .. ";")
+			if manifest ~= "" then
+				local root = vim.fn.fnamemodify(manifest, ":p:h")
+				return string.format("cd %s && cargo run; %s", vim.fn.shellescape(root), shell)
+			end
+			return string.format(
+				"rustc --edition 2024 %s -o /tmp/%s && /tmp/%s; %s",
+				vim.fn.shellescape(file),
+				name,
+				name,
+				shell
+			)
+		end)(),
 		java = string.format(
 			"mkdir -p /tmp/java-run/%s && javac -d /tmp/java-run/%s %s && java -cp /tmp/java-run/%s %s; %s",
 			name,
