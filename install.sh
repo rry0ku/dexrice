@@ -13,7 +13,7 @@ if [[ -z "${BASH_SOURCE[0]:-}" || ! -d "$(cd -- "$(dirname -- "${BASH_SOURCE[0]:
   fi
   if ! command -v git >/dev/null 2>&1; then
     printf "Installing git...\n"
-    sudo pacman -Sy --needed --noconfirm git
+    sudo pacman -Syu --needed --noconfirm git
   fi
   if [[ -d "$REPO_DIR/.git" ]]; then
     printf "Updating existing repo at %s...\n" "$REPO_DIR"
@@ -22,7 +22,7 @@ if [[ -z "${BASH_SOURCE[0]:-}" || ! -d "$(cd -- "$(dirname -- "${BASH_SOURCE[0]:
     printf "Cloning dexrice into %s...\n" "$REPO_DIR"
     git clone --depth 1 "$REPO_URL" "$REPO_DIR"
   fi
-  if [[ -r /dev/tty ]]; then
+  if { : </dev/tty; } 2>/dev/null; then
     exec bash "$REPO_DIR/install.sh" "$@" </dev/tty
   else
     exec bash "$REPO_DIR/install.sh" "$@"
@@ -30,6 +30,7 @@ if [[ -z "${BASH_SOURCE[0]:-}" || ! -d "$(cd -- "$(dirname -- "${BASH_SOURCE[0]:
 fi
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+USER="${USER:-$(id -un)}"
 
 if [[ -t 1 ]]; then
   C_RESET='\033[0m'
@@ -169,6 +170,25 @@ fi
 if ! $SKIP_PACKAGES && ! command -v pacman >/dev/null 2>&1; then
   err "pacman not found. This script is intended for Arch Linux / Arch-based distros."
   exit 1
+fi
+
+# Authenticate sudo once up front and keep it alive, so long package installs
+# never leave a later sudo step (SDDM, usermod) waiting on a password prompt.
+if ! $DRY_RUN && { ! $SKIP_PACKAGES || ! $SKIP_SDDM; }; then
+  if sudo -v; then
+    (
+      while true; do
+        sudo -n true 2>/dev/null || exit 0
+        sleep 50
+        kill -0 "$$" 2>/dev/null || exit 0
+      done
+    ) &
+    SUDO_KEEPALIVE_PID=$!
+    trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true' EXIT
+  else
+    err "sudo authentication failed."
+    exit 1
+  fi
 fi
 
 PKGS_WAYLAND=(
@@ -377,19 +397,28 @@ else
     elif ask_yes_no "Install these ${#TO_INSTALL[@]} package(s) now?" "y"; then
       PACMAN_ARGS=(-S --needed)
       if $NOCONFIRM; then
-        PACMAN_ARGS+=(--noconfirm)
+        # --ask 4 auto-answers "yes" to "Remove <pkg>? [y/N]" conflict prompts
+        # (e.g. jack2 vs pipewire-jack), which --noconfirm alone answers "no".
+        PACMAN_ARGS+=(--noconfirm --ask 4)
       fi
 
       info "Updating system packages first..."
       if $NOCONFIRM; then
-        sudo pacman -Syu --noconfirm
+        UPDATE_CMD=(sudo pacman -Syu --noconfirm --ask 4)
       else
-        sudo pacman -Syu
+        UPDATE_CMD=(sudo pacman -Syu)
+      fi
+      if ! "${UPDATE_CMD[@]}"; then
+        err "System update failed (check your network/mirrors). Aborting to avoid a partial upgrade."
+        exit 1
       fi
 
-      sudo pacman "${PACMAN_ARGS[@]}" "${TO_INSTALL[@]}"
-      INSTALLED_COUNT=${#TO_INSTALL[@]}
-      ok "Installed ${INSTALLED_COUNT} package(s)."
+      if sudo pacman "${PACMAN_ARGS[@]}" "${TO_INSTALL[@]}"; then
+        INSTALLED_COUNT=${#TO_INSTALL[@]}
+        ok "Installed ${INSTALLED_COUNT} package(s)."
+      else
+        warn "pacman reported errors — some packages may not be installed. Continuing with the rest of the setup."
+      fi
     else
       warn "Skipped package installation."
     fi
@@ -496,7 +525,7 @@ else
       FF_PROFILE="$(find_ff_profile || true)"
       if [[ -z "$FF_PROFILE" ]] && ! $DRY_RUN && command -v firefox >/dev/null 2>&1; then
         info "Initializing default Firefox profile headlessly..."
-        timeout 5 firefox --headless --first-startup >/dev/null 2>&1 || true
+        timeout 20 firefox --headless --first-startup >/dev/null 2>&1 || true
         FF_PROFILE="$(find_ff_profile || true)"
       fi
 
@@ -568,7 +597,8 @@ else
   sudo rm -rf /usr/share/sddm/themes/sword
   sudo cp -r "$SCRIPT_DIR/sddm/sword" /usr/share/sddm/themes/sword
   printf "[Theme]\nCurrent=sword\n" | sudo tee /etc/sddm.conf.d/theme.conf >/dev/null
-  sudo systemctl enable sddm.service >/dev/null 2>&1 || true
+  sudo systemctl enable --force sddm.service >/dev/null 2>&1 ||
+    warn "Could not enable sddm.service — run: sudo systemctl enable --force sddm"
   ok "Installed and enabled 'sword' SDDM theme."
 fi
 
