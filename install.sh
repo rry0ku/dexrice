@@ -314,6 +314,7 @@ PKGS_DESKTOP=(
   gvfs-smb
   nwg-look
   firefox
+  zed
   libreoffice-fresh
   wireshark-qt
 )

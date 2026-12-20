@@ -1,7 +1,7 @@
 local scrPath = (os.getenv("HOME") or "") .. "/.config/hypr/Scripts"
 local mainMod = "SUPER"
 local TERMINAL = "kitty"
-local EDITOR = "codium"
+local EDITOR = "zed"
 local EXPLORER = "nautilus --new-window"
 local BROWSER = scrPath .. "/browser-launcher.sh"
 local BROWSER_PRIVATE = BROWSER .. " private"
