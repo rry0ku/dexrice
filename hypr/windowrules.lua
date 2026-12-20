@@ -41,7 +41,7 @@ hl.window_rule({
 
 -- Opacity rules
 hl.window_rule({ match = { class = "^firefox$" }, opacity = 1.0 })
-hl.window_rule({ match = { class = "^firefox$", title = "^Mozilla Firefox( Private Browsing)?$" }, opacity = 0.82 })
+hl.window_rule({ match = { class = "^firefox$", title = "^Mozilla Firefox( Private Browsing)?$" }, opacity = 0.80 })
 hl.window_rule({ match = { class = "^brave-browser$" }, opacity = 1.0 })
 hl.window_rule({ match = { class = "^code-oss$" }, opacity = 1.0 })
 hl.window_rule({ match = { class = "^[Cc]ode$" }, opacity = 1.0 })
@@ -91,3 +91,10 @@ hl.window_rule({ match = { class = "^io\\.github\\.flattool\\.Warehouse$" }, opa
 
 -- Misc rules
 hl.window_rule({ match = { class = "^.*jetbrains.*$", title = "^win[0-9]+$" }, no_initial_focus = true })
+hl.window_rule({
+	match = { class = "^flameshot$" },
+	float = true,
+	pin = true,
+	no_anim = true,
+	move = "0 0",
+})
