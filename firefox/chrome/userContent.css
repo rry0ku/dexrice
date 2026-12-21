@@ -19,3 +19,29 @@
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
   }
 }
+
+/* ===== v2: thin scrollbars + fade-in on all pages ===== */
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent !important;
+}
+
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  @keyframes dex-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+  body {
+    animation: dex-fade-in 0.35s ease both;
+  }
+}
+
+/* Firefox logo on the home page; the shortcuts row exists only so the logo renders, so hide it */
+@-moz-document url("about:home"), url("about:newtab") {
+  section.top-sites,
+  .top-sites,
+  .ds-top-sites,
+  [data-section-id="topsites"] {
+    display: none !important;
+  }
+}

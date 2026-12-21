@@ -54,3 +54,67 @@
 #identity-box {
   display: none !important;
 }
+
+/* ===== v2: URL bar pill, font, animations ===== */
+
+/* URL bar: slim pill, centered text until focused, soft glow on focus */
+#urlbar-background {
+  border-radius: 999px !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+              box-shadow 0.25s ease !important;
+}
+
+#urlbar:not([focused]) #urlbar-input {
+  text-align: center !important;
+}
+
+#urlbar[focused="true"] #urlbar-background {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22),
+              0 0 18px rgba(120, 200, 190, 0.28) !important;
+}
+
+#urlbar:not([focused]):hover #urlbar-background {
+  background-color: rgba(28, 28, 34, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+/* Thin, themed scrollbars in the UI */
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent !important;
+}
+
+/* Smooth hover / state transitions */
+.toolbarbutton-1,
+.tab-background,
+.tabbrowser-tab,
+.urlbarView-row,
+.panel-subview-body toolbarbutton {
+  transition: background-color 0.18s ease, opacity 0.2s ease,
+              border-color 0.18s ease, transform 0.18s ease !important;
+}
+
+.toolbarbutton-1:hover {
+  transform: translateY(-1px);
+}
+
+.tabbrowser-tab[fadein]:not([pinned]) {
+  transition: max-width 0.2s ease, min-width 0.2s ease, opacity 0.2s ease !important;
+}
+
+/* ===== v3: translucent toolbar so Hyprland blur shows on every tab ===== */
+/* The window tint moves from #main-window to the page area (#browser) so the
+   toolbar can be lighter and more see-through than the content behind it. */
+#main-window {
+  background-color: transparent !important;
+}
+
+#browser {
+  background-color: rgba(12, 12, 14, 0.72) !important;
+}
+
+#navigator-toolbox {
+  background-color: rgba(30, 30, 38, 0.38) !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
