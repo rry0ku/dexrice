@@ -26,12 +26,6 @@
   display: none !important;
 }
 
-/* Hide tab bar when only one tab is open */
-#tabbrowser-tabs:has(tab:only-of-type),
-#TabsToolbar:has(#tabbrowser-tabs tab:only-of-type) {
-  visibility: collapse !important;
-}
-
 /* Minimal navbar & URL bar */
 #nav-bar {
   padding: 4px 6px !important;
