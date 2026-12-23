@@ -4,23 +4,23 @@
 hl.config({
 	general = {
 		col = {
-			active_border = "rgb(bbcd99)",
-			inactive_border = "rgb(737769)",
+			active_border = "rgb(9dd1c3)",
+			inactive_border = "rgb(6d7874)",
 		},
 	},
 	group = {
 		col = {
-			border_active = "rgb(bbcd99)",
-			border_inactive = "rgb(737769)",
-			border_locked_active = "rgb(f97758)",
-			border_locked_inactive = "rgb(737769)",
+			border_active = "rgb(9dd1c3)",
+			border_inactive = "rgb(6d7874)",
+			border_locked_active = "rgb(fa746f)",
+			border_locked_inactive = "rgb(6d7874)",
 		},
 		groupbar = {
 			col = {
-				active = "rgb(bbcd99)",
-				inactive = "rgb(737769)",
-				locked_active = "rgb(f97758)",
-				locked_inactive = "rgb(737769)",
+				active = "rgb(9dd1c3)",
+				inactive = "rgb(6d7874)",
+				locked_active = "rgb(fa746f)",
+				locked_inactive = "rgb(6d7874)",
 			},
 		},
 	},
@@ -34,9 +34,9 @@ local function themed(key, value)
 	end
 end
 
-themed("decoration.glow.color", "rgba(bbcd99ee)")
-themed("decoration.glow.color_inactive", "rgba(737769ee)")
-themed("decoration.blur.acrylic.tint", "rgba(bbcd9914)")
-themed("decoration.blur.aurora.color1", "rgba(bbcd9929)")
-themed("decoration.blur.aurora.color2", "rgba(fff6e07a)")
-themed("decoration.blur.fluid_jar.color", "rgba(bbcd99cc)")
+themed("decoration.glow.color", "rgba(9dd1c3ee)")
+themed("decoration.glow.color_inactive", "rgba(6d7874ee)")
+themed("decoration.blur.acrylic.tint", "rgba(9dd1c314)")
+themed("decoration.blur.aurora.color1", "rgba(9dd1c329)")
+themed("decoration.blur.aurora.color2", "rgba(dbf5ff7a)")
+themed("decoration.blur.fluid_jar.color", "rgba(9dd1c3cc)")

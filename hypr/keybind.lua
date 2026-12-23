@@ -2,7 +2,7 @@ local scrPath = (os.getenv("HOME") or "") .. "/.config/hypr/Scripts"
 local mainMod = "SUPER"
 local TERMINAL = "kitty"
 local EDITOR = "zed"
-local EXPLORER = "nautilus --new-window"
+local EXPLORER = "luciole"
 local BROWSER = scrPath .. "/browser-launcher.sh"
 local BROWSER_PRIVATE = BROWSER .. " private"
 
@@ -146,7 +146,25 @@ hl.bind(
 
 -- 2. Window Management
 hl.bind(KEY.CLOSE, hl.dsp.window.close(), { description = "Close window" })
-hl.bind(KEY.FLOAT, hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
+hl.bind(KEY.FLOAT, function()
+	local win = hl.get_active_window()
+	if not win then
+		return
+	end
+	local was_floating = win.floating
+	hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+	if not was_floating then
+		local mon = hl.get_active_monitor()
+		if mon then
+			hl.dispatch(hl.dsp.window.resize({
+				x = math.floor(mon.width * 0.58),
+				y = math.floor(mon.height * 0.60),
+				relative = false,
+			}))
+		end
+		hl.dispatch(hl.dsp.window.center())
+	end
+end, { description = "Toggle floating" })
 hl.bind(KEY.FULLSCREEN, hl.dsp.window.fullscreen(), { description = "Toggle fullscreen" })
 
 -- 3. Window Navigation & Layout
