@@ -1,21 +1,91 @@
-/* Transparent Frosted-Glass New Tab Page */
+/* Pure-OLED Internal Pages & Frosted-Glass New Tab Theme */
 
-@-moz-document url("about:home"), url("about:newtab"), url("about:blank") {
+/* Thin monochrome scrollbars across all pages */
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent !important;
+}
+
+/* ===== 1. Frosted-Glass New Tab & Private New Tab + Pure OLED Customize Drawer ===== */
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing"), url("about:blank") {
+  :root,
   html,
+  html.private,
   body {
     background: transparent !important;
     background-color: transparent !important;
+    --background-color-canvas: transparent !important;
+    --newtab-background-color: transparent !important;
+    --newtab-background-color-secondary: #08080a !important;
+    --background-color-box: #0a0a0d !important;
+    --background-color-box-info: #0f0f13 !important;
+    --border-color: #1f1f26 !important;
+
+    /* Strip Nova violet/purple accents inside Customize drawer & Private Browsing */
+    --color-accent-primary: #e4e4e7 !important;
+    --color-accent-primary-hover: #ffffff !important;
+    --color-accent-primary-active: #d4d4d8 !important;
+    --color-accent-primary-selected: #e4e4e7 !important;
+    --box-shadow-color-accent-primary-primary: rgba(0, 0, 0, 0.85) !important;
+    --focus-outline-color: rgba(255, 255, 255, 0.35) !important;
+    --button-background-color: #121216 !important;
+    --button-background-color-hover: #1c1c22 !important;
+    --button-background-color-active: #26262e !important;
+    --button-background-color-selected: #26262e !important;
+    --button-background-color-primary: #e4e4e7 !important;
+    --button-background-color-primary-hover: #ffffff !important;
+    --button-background-color-primary-active: #d4d4d8 !important;
+    --button-text-color-primary: #000000 !important;
+    --link-color: #d4d4d8 !important;
+    --link-color-hover: #ffffff !important;
   }
 
+  @keyframes dex-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  body {
+    animation: dex-fade-in 0.35s ease both;
+  }
+
+  /* Search box & Private Browsing search handoff (no purple/blue border) */
   .search-wrapper .search-handoff-button,
-  .search-wrapper input {
-    background-color: rgba(45, 45, 55, 0.65) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  .search-wrapper input,
+  .search-inner-wrapper button,
+  #search-handoff-button {
+    background-color: rgba(18, 18, 22, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 999px !important;
     box-shadow: none !important;
+    color: #d4d4d8 !important;
   }
 
+  /* Private Browsing cards & promo banners -> clean dark OLED or hidden clutter */
+  .promo,
+  .vpn-promo,
+  .search-banner {
+    display: none !important;
+  }
+
+  .info {
+    background-color: rgba(10, 10, 12, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 12px !important;
+    color: #d4d4d8 !important;
+  }
+
+  /* Firefox logo on the home page; hide shortcut tiles */
+  section.top-sites,
+  .top-sites,
+  .ds-top-sites,
+  [data-section-id="topsites"] {
+    display: none !important;
+  }
+
+  /* Bottom-right Customize pencil button: pill-shaped dark grey/black */
   .personalize-button {
-    background-color: rgba(24, 24, 28, 0.78) !important;
+    background-color: rgba(18, 18, 22, 0.82) !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 9999px !important;
     color: #d4d4d8 !important;
@@ -23,28 +93,28 @@
 
   .open-customization-button {
     --button-border-radius: 9999px !important;
-    --color-accent-primary: rgba(24, 24, 28, 0.78) !important;
-    --color-accent-primary-hover: rgba(38, 38, 46, 0.88) !important;
-    --color-accent-primary-active: rgba(48, 48, 58, 0.95) !important;
-    --color-accent-primary-selected: rgba(48, 48, 58, 0.95) !important;
-    --button-background-color: rgba(24, 24, 28, 0.78) !important;
-    --button-background-color-hover: rgba(38, 38, 46, 0.88) !important;
-    --button-background-color-active: rgba(48, 48, 58, 0.95) !important;
-    --button-background-color-selected: rgba(48, 48, 58, 0.95) !important;
-    --button-background-color-disabled: rgba(24, 24, 28, 0.5) !important;
-    --button-background-color-primary: rgba(24, 24, 28, 0.78) !important;
-    --button-background-color-primary-hover: rgba(38, 38, 46, 0.88) !important;
-    --button-background-color-primary-active: rgba(48, 48, 58, 0.95) !important;
-    --button-background-color-primary-selected: rgba(48, 48, 58, 0.95) !important;
-    --button-background-color-primary-disabled: rgba(24, 24, 28, 0.5) !important;
-    --button-background-color-ghost: rgba(24, 24, 28, 0.78) !important;
-    --button-background-color-ghost-hover: rgba(38, 38, 46, 0.88) !important;
-    --button-background-color-ghost-active: rgba(48, 48, 58, 0.95) !important;
-    --button-background-color-ghost-selected: rgba(48, 48, 58, 0.95) !important;
-    --button-background-color-muted: rgba(24, 24, 28, 0.78) !important;
-    --button-background-color-muted-hover: rgba(38, 38, 46, 0.88) !important;
-    --button-background-color-muted-active: rgba(48, 48, 58, 0.95) !important;
-    --button-background-color-muted-selected: rgba(48, 48, 58, 0.95) !important;
+    --color-accent-primary: rgba(18, 18, 22, 0.82) !important;
+    --color-accent-primary-hover: rgba(32, 32, 38, 0.92) !important;
+    --color-accent-primary-active: rgba(44, 44, 52, 0.96) !important;
+    --color-accent-primary-selected: rgba(44, 44, 52, 0.96) !important;
+    --button-background-color: rgba(18, 18, 22, 0.82) !important;
+    --button-background-color-hover: rgba(32, 32, 38, 0.92) !important;
+    --button-background-color-active: rgba(44, 44, 52, 0.96) !important;
+    --button-background-color-selected: rgba(44, 44, 52, 0.96) !important;
+    --button-background-color-disabled: rgba(18, 18, 22, 0.5) !important;
+    --button-background-color-primary: rgba(18, 18, 22, 0.82) !important;
+    --button-background-color-primary-hover: rgba(32, 32, 38, 0.92) !important;
+    --button-background-color-primary-active: rgba(44, 44, 52, 0.96) !important;
+    --button-background-color-primary-selected: rgba(44, 44, 52, 0.96) !important;
+    --button-background-color-primary-disabled: rgba(18, 18, 22, 0.5) !important;
+    --button-background-color-ghost: rgba(18, 18, 22, 0.82) !important;
+    --button-background-color-ghost-hover: rgba(32, 32, 38, 0.92) !important;
+    --button-background-color-ghost-active: rgba(44, 44, 52, 0.96) !important;
+    --button-background-color-ghost-selected: rgba(44, 44, 52, 0.96) !important;
+    --button-background-color-muted: rgba(18, 18, 22, 0.82) !important;
+    --button-background-color-muted-hover: rgba(32, 32, 38, 0.92) !important;
+    --button-background-color-muted-active: rgba(44, 44, 52, 0.96) !important;
+    --button-background-color-muted-selected: rgba(44, 44, 52, 0.96) !important;
     --button-border: 1px solid rgba(255, 255, 255, 0.14) !important;
     --button-border-color: rgba(255, 255, 255, 0.14) !important;
     --button-border-color-hover: rgba(255, 255, 255, 0.24) !important;
@@ -67,30 +137,145 @@
     --icon-color: #d4d4d8 !important;
     --focus-outline-color: rgba(255, 255, 255, 0.28) !important;
   }
-}
 
-/* ===== v2: thin scrollbars + fade-in on all pages ===== */
-* {
-  scrollbar-width: thin !important;
-  scrollbar-color: rgba(255, 255, 255, 0.28) transparent !important;
-}
-
-@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
-  @keyframes dex-fade-in {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: none; }
+  /* Pure Black OLED New Tab Customize Drawer */
+  .customize-menu,
+  .customize-menu.nova-enabled {
+    --customize-menu-bg: #000000 !important;
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #e4e4e7 !important;
+    border: 1px solid #1f1f26 !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.92) !important;
   }
+
+  .customize-menu .home-section,
+  .customize-menu .wallpapers-section {
+    background-color: transparent !important;
+  }
+}
+
+/* ===== 2. Pure Black OLED Internal Pages (Settings, Add-ons, Config, Downloads, etc.) ===== */
+@-moz-document url-prefix("about:preferences"),
+               url-prefix("about:settings"),
+               url-prefix("about:addons"),
+               url-prefix("about:config"),
+               url-prefix("about:downloads"),
+               url-prefix("about:support"),
+               url-prefix("about:profiles"),
+               url-prefix("about:debugging"),
+               url-prefix("about:protections"),
+               url-prefix("about:processes"),
+               url-prefix("about:logins"),
+               url-prefix("about:certificate"),
+               url-prefix("about:telemetry"),
+               url-prefix("about:firefoxview") {
+  :root,
+  :host,
+  html,
   body {
-    animation: dex-fade-in 0.35s ease both;
-  }
-}
+    /* Pure OLED black canvas + subtle dark-grey cards */
+    --background-color-canvas: #000000 !important;
+    --background-color-box: #0a0a0d !important;
+    --background-color-box-info: #101014 !important;
+    --in-content-page-background: #000000 !important;
+    --in-content-page-color: #e4e4e7 !important;
+    --in-content-box-background: #0a0a0d !important;
+    --in-content-box-background-odd: #0e0e12 !important;
+    --in-content-box-info-background: #101014 !important;
+    --in-content-table-background: #08080a !important;
+    --in-content-table-header-background: #121216 !important;
+    --table-row-background-color-alternate: #0c0c10 !important;
 
-/* Firefox logo on the home page; the shortcuts row exists only so the logo renders, so hide it */
-@-moz-document url("about:home"), url("about:newtab") {
-  section.top-sites,
-  .top-sites,
-  .ds-top-sites,
-  [data-section-id="topsites"] {
-    display: none !important;
+    /* Borders */
+    --border-color: #1f1f26 !important;
+    --border-color-card: #1c1c22 !important;
+    --border-color-interactive: #2a2a34 !important;
+    --in-content-border-color: #1f1f26 !important;
+    --in-content-box-border-color: #1f1f26 !important;
+    --in-content-table-border-color: #1f1f26 !important;
+
+    /* Monochrome silver/white accents (strips all violet/purple/cyan) */
+    --color-accent-primary: #e4e4e7 !important;
+    --color-accent-primary-hover: #ffffff !important;
+    --color-accent-primary-active: #d4d4d8 !important;
+    --color-accent-primary-selected: #e4e4e7 !important;
+    --in-content-accent-color: #e4e4e7 !important;
+    --in-content-accent-color-active: #ffffff !important;
+    --text-color: #e4e4e7 !important;
+    --text-color-deemphasized: #a1a1aa !important;
+    --text-color-accent-primary-selected: #000000 !important;
+
+    /* Buttons & toggles (no violet hover) */
+    --button-background-color: #121216 !important;
+    --button-background-color-hover: #1c1c22 !important;
+    --button-background-color-active: #26262e !important;
+    --button-background-color-selected: #26262e !important;
+    --button-background-color-ghost-hover: #18181e !important;
+    --button-background-color-ghost-active: #22222a !important;
+    --button-background-color-primary: #e4e4e7 !important;
+    --button-background-color-primary-hover: #ffffff !important;
+    --button-background-color-primary-active: #d4d4d8 !important;
+    --button-text-color: #e4e4e7 !important;
+    --button-text-color-primary: #000000 !important;
+    --button-text-color-primary-hover: #000000 !important;
+    --button-text-color-primary-active: #000000 !important;
+    --in-content-button-background: #121216 !important;
+    --in-content-button-background-hover: #1c1c22 !important;
+    --in-content-button-background-active: #26262e !important;
+    --in-content-primary-button-background: #e4e4e7 !important;
+    --in-content-primary-button-background-hover: #ffffff !important;
+    --in-content-primary-button-background-active: #d4d4d8 !important;
+    --in-content-primary-button-text-color: #000000 !important;
+
+    /* Links & focus rings */
+    --link-color: #d4d4d8 !important;
+    --link-color-hover: #ffffff !important;
+    --link-color-active: #ffffff !important;
+    --link-color-visited: #a1a1aa !important;
+    --in-content-link-color: #d4d4d8 !important;
+    --in-content-link-color-hover: #ffffff !important;
+    --in-content-link-color-active: #ffffff !important;
+    --in-content-link-color-visited: #a1a1aa !important;
+    --focus-outline-color: rgba(255, 255, 255, 0.38) !important;
+    --in-content-focus-outline-color: rgba(255, 255, 255, 0.38) !important;
+    --background-color-list-item-hover: rgba(255, 255, 255, 0.08) !important;
+
+    background-color: #000000 !important;
+    color: #e4e4e7 !important;
+  }
+
+  /* Settings & Add-ons left navigation sidebar */
+  #categories,
+  .navigation {
+    background-color: #000000 !important;
+  }
+
+  #categories > .category:hover {
+    background-color: #121216 !important;
+  }
+
+  #categories > .category[selected],
+  #categories > .category.selected {
+    background-color: #18181e !important;
+    color: #ffffff !important;
+  }
+
+  /* Search inputs & cards */
+  search-textbox,
+  input[type="text"],
+  input[type="search"],
+  textarea,
+  menulist {
+    background-color: #0c0c10 !important;
+    border-color: #22222a !important;
+    color: #e4e4e7 !important;
+  }
+
+  addon-card,
+  moz-card,
+  .card {
+    background-color: #0a0a0d !important;
+    border: 1px solid #1c1c22 !important;
   }
 }
