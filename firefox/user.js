@@ -5,9 +5,6 @@ user_pref("browser.newtabpage.activity-stream.showSearch", false);
 // Firefox only draws the home-page logo (with search hidden) when a section is enabled
 user_pref("browser.newtabpage.activity-stream.feeds.topsites", true);
 
-// Dark mode for websites that support prefers-color-scheme (0 = dark)
-user_pref("layout.css.prefers-color-scheme.content-override", 0);
-
 // Smooth scrolling + make sure animations are on
 user_pref("general.smoothScroll", true);
 user_pref("general.smoothScroll.msdPhysics.enabled", true);
