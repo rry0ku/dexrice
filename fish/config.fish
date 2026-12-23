@@ -54,7 +54,7 @@ alias dott='cd ~/.config/tmux/'
 alias vk='nvim ~/.config/kitty/kitty.conf'
 alias dotk='cd ~/.config/kitty/'
 
-fish_add_path $HOME/.local/bin
+fish_add_path /home/dex/.local/bin
 
 function push
     set -l status_out (git status --porcelain 2>&1 | string collect)
