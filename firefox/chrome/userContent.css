@@ -15,8 +15,57 @@
   }
 
   .personalize-button {
-    background-color: rgba(30, 30, 36, 0.6) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background-color: rgba(24, 24, 28, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 9999px !important;
+    color: #d4d4d8 !important;
+  }
+
+  .open-customization-button {
+    --button-border-radius: 9999px !important;
+    --color-accent-primary: rgba(24, 24, 28, 0.78) !important;
+    --color-accent-primary-hover: rgba(38, 38, 46, 0.88) !important;
+    --color-accent-primary-active: rgba(48, 48, 58, 0.95) !important;
+    --color-accent-primary-selected: rgba(48, 48, 58, 0.95) !important;
+    --button-background-color: rgba(24, 24, 28, 0.78) !important;
+    --button-background-color-hover: rgba(38, 38, 46, 0.88) !important;
+    --button-background-color-active: rgba(48, 48, 58, 0.95) !important;
+    --button-background-color-selected: rgba(48, 48, 58, 0.95) !important;
+    --button-background-color-disabled: rgba(24, 24, 28, 0.5) !important;
+    --button-background-color-primary: rgba(24, 24, 28, 0.78) !important;
+    --button-background-color-primary-hover: rgba(38, 38, 46, 0.88) !important;
+    --button-background-color-primary-active: rgba(48, 48, 58, 0.95) !important;
+    --button-background-color-primary-selected: rgba(48, 48, 58, 0.95) !important;
+    --button-background-color-primary-disabled: rgba(24, 24, 28, 0.5) !important;
+    --button-background-color-ghost: rgba(24, 24, 28, 0.78) !important;
+    --button-background-color-ghost-hover: rgba(38, 38, 46, 0.88) !important;
+    --button-background-color-ghost-active: rgba(48, 48, 58, 0.95) !important;
+    --button-background-color-ghost-selected: rgba(48, 48, 58, 0.95) !important;
+    --button-background-color-muted: rgba(24, 24, 28, 0.78) !important;
+    --button-background-color-muted-hover: rgba(38, 38, 46, 0.88) !important;
+    --button-background-color-muted-active: rgba(48, 48, 58, 0.95) !important;
+    --button-background-color-muted-selected: rgba(48, 48, 58, 0.95) !important;
+    --button-border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    --button-border-color: rgba(255, 255, 255, 0.14) !important;
+    --button-border-color-hover: rgba(255, 255, 255, 0.24) !important;
+    --button-border-color-active: rgba(255, 255, 255, 0.28) !important;
+    --button-border-color-selected: rgba(255, 255, 255, 0.28) !important;
+    --button-border-color-primary: rgba(255, 255, 255, 0.14) !important;
+    --button-border-color-primary-hover: rgba(255, 255, 255, 0.24) !important;
+    --button-border-color-primary-active: rgba(255, 255, 255, 0.28) !important;
+    --button-border-color-primary-selected: rgba(255, 255, 255, 0.28) !important;
+    --button-text-color: #d4d4d8 !important;
+    --button-text-color-hover: #ffffff !important;
+    --button-text-color-active: #ffffff !important;
+    --button-text-color-selected: #ffffff !important;
+    --button-text-color-primary: #d4d4d8 !important;
+    --button-text-color-primary-hover: #ffffff !important;
+    --button-text-color-primary-active: #ffffff !important;
+    --button-text-color-primary-selected: #ffffff !important;
+    --button-icon-fill: #d4d4d8 !important;
+    --button-icon-stroke: #d4d4d8 !important;
+    --icon-color: #d4d4d8 !important;
+    --focus-outline-color: rgba(255, 255, 255, 0.28) !important;
   }
 }
 
