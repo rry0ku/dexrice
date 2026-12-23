@@ -23,7 +23,7 @@
 | **File Manager** | `luciole/` — Luciole Wayland file manager config + live wallpaper color sync via `matugen/` |
 | **Terminals** | `kitty/` (JetBrainsMono Nerd Font, DMS theme) & `wezterm/` |
 | **Shell & Prompt** | `fish/`, `.bashrc`, `starship.toml` |
-| **Editors** | `nvim/`, `vscodium/` |
+| **Editors** | `nvim/`, `zed/` |
 | **Apps & Audio** | `vesktop/`, `fastfetch/`, `pipewire/`, `icons/`, `backgrounds/` (40+ wallpapers) |
 | **Setup Script** | `install.sh` — installs all essential Hyprland, Wayland, XDG portal, GStreamer, audio, CLI, and font packages on a fresh Arch install |
 
@@ -93,7 +93,7 @@ Existing configs are automatically backed up to `~/.config-backup-<timestamp>/` 
 | :--- | :--- |
 | <kbd>SUPER</kbd> + <kbd>Return</kbd> | Open Terminal (`kitty`) |
 | <kbd>SUPER</kbd> + <kbd>E</kbd> | Open File Manager (`luciole`) |
-| <kbd>SUPER</kbd> + <kbd>C</kbd> | Open Code Editor (`codium`) |
+| <kbd>SUPER</kbd> + <kbd>C</kbd> | Open Code Editor (`zed`) |
 | <kbd>SUPER</kbd> + <kbd>B</kbd> | Open Browser |
 | <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>B</kbd> | Open Private Browser |
 | <kbd>SUPER</kbd> + <kbd>S</kbd> | Open Steam |
