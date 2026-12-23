@@ -15,13 +15,13 @@ hl.curve("liner",        { type = "bezier", points = { {1, 1}, {1, 1} } })
 -- Windows: critically-damped popin on open, fast dissolve on close, fluid spring reflow
 hl.animation({ leaf = "windows",       enabled = true, speed = 4.5, spring = "ryokuSpring" })
 hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.2, spring = "ryokuSpring", style = "popin 85%" })
-hl.animation({ leaf = "windowsOut",    enabled = true, speed = 6.0, bezier = "easeOutExpo",  style = "popin 65%" })
+hl.animation({ leaf = "windowsOut",    enabled = true, speed = 4.2, bezier = "easeOutExpo",  style = "popin 75%" })
 hl.animation({ leaf = "windowsMove",   enabled = true, speed = 4.5, spring = "ryokuMove",   style = "slide" })
 
 -- Fades: crisp entrance, snappy exit (no lingering ghost windows)
 hl.animation({ leaf = "fade",          enabled = true, speed = 3.0, bezier = "quickOut" })
 hl.animation({ leaf = "fadeIn",        enabled = true, speed = 2.2, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true, speed = 5.0, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeOut",       enabled = true, speed = 3.5, bezier = "almostLinear" })
 
 -- Layers (DMS popouts, launcher, notifications)
 hl.animation({ leaf = "layers",        enabled = true, speed = 3.8, bezier = "easeOutExpo" })
