@@ -69,7 +69,7 @@ cd ~/dexrice
 | `--no-media` | Skip Audio, PipeWire & GStreamer packages |
 | `--no-system` | Skip XDG plumbing, SDDM, Qt6, auth, Bluetooth, power & filesystem packages |
 | `--no-cli` | Skip Terminal, Fish, Starship, Neovim & CLI tool packages |
-| `--no-desktop` | Skip Nautilus, archives, GVFS, Firefox, LibreOffice & Wireshark packages |
+| `--no-desktop` | Skip Luciole, archives, GVFS, Firefox, LibreOffice & Wireshark packages |
 | `--no-fonts` | Skip font packages |
 | `-h`, `--help` | Show help message |
 
@@ -91,7 +91,7 @@ Existing configs are automatically backed up to `~/.config-backup-<timestamp>/` 
 | Keybind | Action |
 | :--- | :--- |
 | <kbd>SUPER</kbd> + <kbd>Return</kbd> | Open Terminal (`kitty`) |
-| <kbd>SUPER</kbd> + <kbd>E</kbd> | Open File Manager (`nautilus`) |
+| <kbd>SUPER</kbd> + <kbd>E</kbd> | Open File Manager (`luciole`) |
 | <kbd>SUPER</kbd> + <kbd>C</kbd> | Open Code Editor (`codium`) |
 | <kbd>SUPER</kbd> + <kbd>B</kbd> | Open Browser |
 | <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>B</kbd> | Open Private Browser |
