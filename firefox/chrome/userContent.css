@@ -22,20 +22,24 @@
     --border-color: #1f1f26 !important;
 
     /* Strip Nova violet/purple accents inside Customize drawer & Private Browsing */
-    --color-accent-primary: #e4e4e7 !important;
-    --color-accent-primary-hover: #ffffff !important;
-    --color-accent-primary-active: #d4d4d8 !important;
-    --color-accent-primary-selected: #e4e4e7 !important;
+    --color-accent-primary: #3f3f4a !important;
+    --color-accent-primary-hover: #525260 !important;
+    --color-accent-primary-active: #636373 !important;
+    --color-accent-primary-selected: #3f3f4a !important;
     --box-shadow-color-accent-primary-primary: rgba(0, 0, 0, 0.85) !important;
     --focus-outline-color: rgba(255, 255, 255, 0.35) !important;
     --button-background-color: #121216 !important;
     --button-background-color-hover: #1c1c22 !important;
     --button-background-color-active: #26262e !important;
     --button-background-color-selected: #26262e !important;
-    --button-background-color-primary: #e4e4e7 !important;
-    --button-background-color-primary-hover: #ffffff !important;
-    --button-background-color-primary-active: #d4d4d8 !important;
-    --button-text-color-primary: #000000 !important;
+    --button-background-color-primary: #1f1f27 !important;
+    --button-background-color-primary-hover: #2c2c38 !important;
+    --button-background-color-primary-active: #383846 !important;
+    --button-border-color-primary: rgba(255, 255, 255, 0.24) !important;
+    --button-border-color-primary-hover: rgba(255, 255, 255, 0.38) !important;
+    --button-text-color-primary: #ffffff !important;
+    --button-text-color-primary-hover: #ffffff !important;
+    --button-text-color-primary-active: #ffffff !important;
     --link-color: #d4d4d8 !important;
     --link-color-hover: #ffffff !important;
   }
@@ -195,38 +199,42 @@
     --in-content-box-border-color: #1f1f26 !important;
     --in-content-table-border-color: #1f1f26 !important;
 
-    /* Monochrome silver/white accents (strips all violet/purple/cyan) */
-    --color-accent-primary: #e4e4e7 !important;
-    --color-accent-primary-hover: #ffffff !important;
-    --color-accent-primary-active: #d4d4d8 !important;
-    --color-accent-primary-selected: #e4e4e7 !important;
-    --in-content-accent-color: #e4e4e7 !important;
+    /* Monochrome dark-slate accents (strips all violet/purple/cyan without white-on-white buttons) */
+    --color-accent-primary: #3f3f4a !important;
+    --color-accent-primary-hover: #525260 !important;
+    --color-accent-primary-active: #636373 !important;
+    --color-accent-primary-selected: #3f3f4a !important;
+    --in-content-accent-color: #d4d4d8 !important;
     --in-content-accent-color-active: #ffffff !important;
     --text-color: #e4e4e7 !important;
     --text-color-deemphasized: #a1a1aa !important;
-    --text-color-accent-primary-selected: #000000 !important;
+    --text-color-accent-primary-selected: #ffffff !important;
 
-    /* Buttons & toggles (no violet hover) */
+    /* Buttons & toggles (dark OLED charcoal primary buttons + crisp white text) */
     --button-background-color: #121216 !important;
     --button-background-color-hover: #1c1c22 !important;
     --button-background-color-active: #26262e !important;
     --button-background-color-selected: #26262e !important;
     --button-background-color-ghost-hover: #18181e !important;
     --button-background-color-ghost-active: #22222a !important;
-    --button-background-color-primary: #e4e4e7 !important;
-    --button-background-color-primary-hover: #ffffff !important;
-    --button-background-color-primary-active: #d4d4d8 !important;
+    --button-background-color-primary: #1f1f27 !important;
+    --button-background-color-primary-hover: #2c2c38 !important;
+    --button-background-color-primary-active: #383846 !important;
+    --button-border-color: rgba(255, 255, 255, 0.13) !important;
+    --button-border-color-hover: rgba(255, 255, 255, 0.24) !important;
+    --button-border-color-primary: rgba(255, 255, 255, 0.24) !important;
+    --button-border-color-primary-hover: rgba(255, 255, 255, 0.38) !important;
     --button-text-color: #e4e4e7 !important;
-    --button-text-color-primary: #000000 !important;
-    --button-text-color-primary-hover: #000000 !important;
-    --button-text-color-primary-active: #000000 !important;
+    --button-text-color-primary: #ffffff !important;
+    --button-text-color-primary-hover: #ffffff !important;
+    --button-text-color-primary-active: #ffffff !important;
     --in-content-button-background: #121216 !important;
     --in-content-button-background-hover: #1c1c22 !important;
     --in-content-button-background-active: #26262e !important;
-    --in-content-primary-button-background: #e4e4e7 !important;
-    --in-content-primary-button-background-hover: #ffffff !important;
-    --in-content-primary-button-background-active: #d4d4d8 !important;
-    --in-content-primary-button-text-color: #000000 !important;
+    --in-content-primary-button-background: #1f1f27 !important;
+    --in-content-primary-button-background-hover: #2c2c38 !important;
+    --in-content-primary-button-background-active: #383846 !important;
+    --in-content-primary-button-text-color: #ffffff !important;
 
     /* Links & focus rings */
     --link-color: #d4d4d8 !important;

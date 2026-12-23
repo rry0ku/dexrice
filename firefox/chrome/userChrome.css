@@ -2,15 +2,41 @@
 
 :root,
 panel,
-menupopup {
-  /* Monochrome OLED accent & popup tokens (strips Firefox purple/blue/teal) */
-  --color-accent-primary: #e4e4e7 !important;
-  --color-accent-primary-hover: #ffffff !important;
-  --color-accent-primary-active: #d4d4d8 !important;
-  --color-accent-primary-selected: #e4e4e7 !important;
+menupopup,
+dialog {
+  /* Monochrome OLED accent & button tokens (no purple/blue, no white-on-white buttons) */
+  --color-accent-primary: #3f3f4a !important;
+  --color-accent-primary-hover: #525260 !important;
+  --color-accent-primary-active: #636373 !important;
+  --color-accent-primary-selected: #3f3f4a !important;
   --color-accent-attention: #e4e4e7 !important;
   --focus-outline-color: rgba(255, 255, 255, 0.32) !important;
   --toolbarbutton-icon-fill-attention: #ffffff !important;
+
+  /* Sleek dark-OLED primary & secondary buttons in popups/dialogs */
+  --button-background-color: #101014 !important;
+  --button-background-color-hover: #191920 !important;
+  --button-background-color-active: #23232c !important;
+  --button-background-color-selected: #23232c !important;
+  --button-border-color: rgba(255, 255, 255, 0.13) !important;
+  --button-border-color-hover: rgba(255, 255, 255, 0.24) !important;
+  --button-border-color-active: rgba(255, 255, 255, 0.3) !important;
+  --button-text-color: #d4d4d8 !important;
+  --button-text-color-hover: #ffffff !important;
+  --button-text-color-active: #ffffff !important;
+
+  --button-background-color-primary: #1f1f27 !important;
+  --button-background-color-primary-hover: #2c2c38 !important;
+  --button-background-color-primary-active: #383846 !important;
+  --button-background-color-primary-selected: #2c2c38 !important;
+  --button-border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  --button-border-color-primary: rgba(255, 255, 255, 0.24) !important;
+  --button-border-color-primary-hover: rgba(255, 255, 255, 0.38) !important;
+  --button-border-color-primary-active: rgba(255, 255, 255, 0.45) !important;
+  --button-text-color-primary: #ffffff !important;
+  --button-text-color-primary-hover: #ffffff !important;
+  --button-text-color-primary-active: #ffffff !important;
+  --button-text-color-primary-selected: #ffffff !important;
 
   /* Pure black OLED popups & panels */
   --panel-background-color: #000000 !important;
@@ -233,8 +259,6 @@ menupopup {
 }
 
 /* Hide clutter buttons in navbar */
-#reload-button,
-#stop-button,
 #home-button,
 #star-button-box,
 #page-action-buttons,
@@ -389,6 +413,37 @@ toolbarseparator {
   appearance: none !important;
   -moz-default-appearance: none !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Popup & dialog action buttons (OK / Add / Cancel / Allow) */
+panel :is(button.popup-notification-primary-button, button.popup-notification-secondary-button, button.footer-button, dialog button),
+dialog button {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background-color: #101014 !important;
+  color: #d4d4d8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 8px !important;
+}
+
+panel :is(button.popup-notification-primary-button, button.popup-notification-secondary-button, button.footer-button):hover:not([disabled]),
+dialog button:hover:not([disabled]) {
+  background-color: #1b1b22 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+panel :is(button.popup-notification-primary-button, button.footer-button[default="true"]),
+dialog button[default="true"] {
+  background-color: #1f1f27 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+}
+
+panel :is(button.popup-notification-primary-button, button.footer-button[default="true"]):hover:not([disabled]),
+dialog button[default="true"]:hover:not([disabled]) {
+  background-color: #2c2c38 !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
 }
 
 /* Thin, themed scrollbars in the UI */
