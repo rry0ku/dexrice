@@ -561,6 +561,7 @@ else
       fish
       hypr
       kitty
+      luciole
       matugen
       nvim
       pipewire

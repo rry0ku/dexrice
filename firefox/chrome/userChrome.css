@@ -260,11 +260,17 @@ dialog {
 
 /* Hide clutter buttons in navbar */
 #home-button,
-#star-button-box,
-#page-action-buttons,
 #tracking-protection-icon-container,
 #identity-box {
   display: none !important;
+}
+
+#star-button-box {
+  border-radius: 999px !important;
+}
+
+#star-button[starred] {
+  fill: #ffffff !important;
 }
 
 /* ===== Sleek Pure-OLED Right-Click Menus & Toolbar Popups ===== */

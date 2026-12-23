@@ -20,6 +20,7 @@
 | :--- | :--- |
 | **Window Manager** | `hypr/` — Hyprland Lua config (`hyprland.lua`, `keybind.lua`, `windowrules.lua`, `inputs.lua`, `startup.lua`, `monitors.lua`, animations & themes) |
 | **Desktop Shell** | `dms/` — DMS settings backup (`dms-settings.tar.gz`) + restore instructions |
+| **File Manager** | `luciole/` — Luciole Wayland file manager config + live wallpaper color sync via `matugen/` |
 | **Terminals** | `kitty/` (JetBrainsMono Nerd Font, DMS theme) & `wezterm/` |
 | **Shell & Prompt** | `fish/`, `.bashrc`, `starship.toml` |
 | **Editors** | `nvim/`, `vscodium/` |
@@ -185,6 +186,7 @@ dexrice/
 ├── starship.toml       # Starship prompt config
 ├── btop/               # btop config & DMS transparent theme
 ├── cava/               # cava config & DMS transparent theme
+├── luciole/            # Luciole file manager config & DMS wallpaper theme
 ├── matugen/            # Matugen templates for live wallpaper sync
 ├── nvim/               # Neovim config
 ├── vscodium/           # VSCodium config

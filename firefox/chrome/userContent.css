@@ -72,11 +72,18 @@
     display: none !important;
   }
 
+  .info-border {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
   .info {
     background-color: rgba(10, 10, 12, 0.75) !important;
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 12px !important;
+    border-radius: 14px !important;
     color: #d4d4d8 !important;
+    padding: 16px 24px !important;
+    box-sizing: border-box !important;
   }
 
   /* Firefox logo on the home page; hide shortcut tiles */
