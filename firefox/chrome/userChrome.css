@@ -243,67 +243,152 @@ menupopup {
   display: none !important;
 }
 
-/* ===== Pure OLED Right-Click Menus & Toolbar Popups ===== */
-menupopup,
-panel {
-  --panel-background: #000000 !important;
-  --panel-background-color: #000000 !important;
-  --panel-color: #e4e4e7 !important;
-  --panel-border-color: #1f1f26 !important;
-  color: #e4e4e7 !important;
-}
-
-menupopup,
-menupopup::part(content),
-panel::part(content),
-.panel-arrowcontent,
-panelview,
-.panel-subview-body {
+/* ===== Sleek Pure-OLED Right-Click Menus & Toolbar Popups ===== */
+menupopup {
   appearance: none !important;
   -moz-default-appearance: none !important;
-  background: #000000 !important;
-  background-color: #000000 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  --panel-background-color: #030304 !important;
+  --panel-text-color: #e4e4e7 !important;
+  --panel-color: #e4e4e7 !important;
+  --panel-border-color: rgba(255, 255, 255, 0.12) !important;
+  --panel-border-radius: 12px !important;
+  --panel-padding: 6px !important;
+  --panel-separator-color: rgba(255, 255, 255, 0.08) !important;
+  --panel-box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88),
+                      inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  --menuitem-padding-block: 6px !important;
+  --menuitem-padding-inline: 11px !important;
+  --menuitem-border-radius: 8px !important;
+  --menu-arrow-opacity: 0.55 !important;
   color: #e4e4e7 !important;
 }
 
-menupopup,
-menupopup::part(content),
+menupopup::part(content) {
+  background: #030304 !important;
+  background-color: #030304 !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Toolbar & extension panels */
+panel {
+  --panel-background: #030304 !important;
+  --panel-background-color: #030304 !important;
+  --panel-color: #e4e4e7 !important;
+  --panel-border-color: rgba(255, 255, 255, 0.12) !important;
+  --panel-separator-color: rgba(255, 255, 255, 0.08) !important;
+  color: #e4e4e7 !important;
+}
+
 panel::part(content),
 .panel-arrowcontent {
-  border: 1px solid #1f1f26 !important;
-  border-radius: 10px !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9) !important;
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background: #030304 !important;
+  background-color: #030304 !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
 }
 
-menu,
-menuitem {
+panelview,
+.panel-subview-body {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #e4e4e7 !important;
+}
+
+/* Top navigation icon row in page right-click menu (Back / Forward / Reload / Bookmark) */
+#context-navigation {
+  background: transparent !important;
+  padding: 1px 0 3px !important;
+  gap: 4px !important;
+}
+
+#context-navigation > .menuitem-iconic {
+  border-radius: 8px !important;
+  padding: 2px 0 !important;
+}
+
+/* Menu items */
+menupopup menu,
+menupopup menuitem {
   appearance: none !important;
   -moz-default-appearance: none !important;
   color: #e4e4e7 !important;
-  border-radius: 6px !important;
+  border-radius: 8px !important;
+  margin: 1px 0 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.01em !important;
+  transition: background-color 0.11s ease, color 0.11s ease,
+              box-shadow 0.11s ease !important;
 }
 
-menu[_moz-menuactive="true"]:not([disabled="true"]),
-menuitem[_moz-menuactive="true"]:not([disabled="true"]),
-menu:hover:not([disabled="true"]),
-menuitem:hover:not([disabled="true"]),
+menupopup menu[_moz-menuactive="true"]:not([disabled="true"]),
+menupopup menuitem[_moz-menuactive="true"]:not([disabled="true"]),
+menupopup menu:hover:not([disabled="true"]),
+menupopup menuitem:hover:not([disabled="true"]),
 .subviewbutton:not([disabled]):hover,
 .subviewbutton[_moz-menuactive="true"] {
-  background-color: #18181e !important;
+  background-color: #17171d !important;
   color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
+  --menu-arrow-opacity: 0.95 !important;
 }
 
-menu[disabled="true"],
-menuitem[disabled="true"] {
+/* Keyboard shortcut hints (e.g. Ctrl+C) & submenu chevrons */
+menupopup .menu-accel {
+  color: #71717a !important;
+  font-size: 11.5px !important;
+  margin-inline-start: 24px !important;
+}
+
+menupopup :is(menu, menuitem)[_moz-menuactive="true"]:not([disabled="true"]) .menu-accel {
+  color: #a1a1aa !important;
+}
+
+menupopup > menu::after {
+  margin-inline-start: 16px !important;
+}
+
+/* Disabled items */
+menupopup menu[disabled="true"],
+menupopup menuitem[disabled="true"] {
   color: #52525b !important;
+  opacity: 0.55 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 
-menuseparator,
+/* Crisp 1px inset hairline dividers */
+menuseparator {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding-block: 5px !important;
+  margin-inline: 8px !important;
+}
+
+menuseparator::before {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
 toolbarseparator {
   appearance: none !important;
   -moz-default-appearance: none !important;
-  border-color: #18181d !important;
-  background-color: #18181d !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 /* Thin, themed scrollbars in the UI */
