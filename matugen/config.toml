@@ -9,3 +9,7 @@ post_hook = "pkill -USR2 btop || true"
 input_path = "~/.config/matugen/templates/cava-theme"
 output_path = "~/.config/cava/themes/dms"
 post_hook = "pkill -USR1 cava || true"
+
+[templates.luciole]
+input_path = "~/.config/matugen/templates/luciole-colors.toml"
+output_path = "~/.config/luciole/colors.toml"
