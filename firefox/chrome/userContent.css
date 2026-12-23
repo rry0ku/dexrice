@@ -6,6 +6,12 @@
   scrollbar-color: rgba(255, 255, 255, 0.24) transparent !important;
 }
 
+@media (prefers-color-scheme: light) {
+  * {
+    scrollbar-color: rgba(0, 0, 0, 0.28) transparent !important;
+  }
+}
+
 /* ===== 1. Frosted-Glass New Tab & Private New Tab + Pure OLED Customize Drawer ===== */
 @-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing"), url("about:blank") {
   :root,
@@ -42,15 +48,6 @@
     --button-text-color-primary-active: #ffffff !important;
     --link-color: #d4d4d8 !important;
     --link-color-hover: #ffffff !important;
-  }
-
-  @keyframes dex-fade-in {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  body {
-    animation: dex-fade-in 0.35s ease both;
   }
 
   /* Search box & Private Browsing search handoff (no purple/blue border) */
@@ -166,6 +163,17 @@
   }
 }
 
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  @keyframes dex-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  body {
+    animation: dex-fade-in 0.28s ease both;
+  }
+}
+
 /* ===== 2. Pure Black OLED Internal Pages (Settings, Add-ons, Config, Downloads, etc.) ===== */
 @-moz-document url-prefix("about:preferences"),
                url-prefix("about:settings"),
@@ -255,7 +263,11 @@
     --focus-outline-color: rgba(255, 255, 255, 0.38) !important;
     --in-content-focus-outline-color: rgba(255, 255, 255, 0.38) !important;
     --background-color-list-item-hover: rgba(255, 255, 255, 0.08) !important;
+  }
 
+  :root,
+  html,
+  body {
     background-color: #000000 !important;
     color: #e4e4e7 !important;
   }

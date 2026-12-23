@@ -154,8 +154,8 @@ dialog {
   opacity: 1;
 }
 
-/* Hide close (×) button on background tabs until hovered */
-.tabbrowser-tab:not([visuallyselected], [selected="true"], [pinned]) .tab-close-button {
+/* Hide close (×) button on background tabs until hovered (respect narrow-tab mode) */
+#tabbrowser-tabs:not([closebuttons="activetab"]) .tabbrowser-tab:not([visuallyselected], [selected="true"], [pinned]) .tab-close-button {
   opacity: 0 !important;
   width: 0 !important;
   min-width: 0 !important;
@@ -166,7 +166,7 @@ dialog {
   transition: opacity 0.15s ease, width 0.15s ease, padding 0.15s ease !important;
 }
 
-.tabbrowser-tab:not([visuallyselected], [selected="true"], [pinned]):hover .tab-close-button {
+#tabbrowser-tabs:not([closebuttons="activetab"]) .tabbrowser-tab:not([visuallyselected], [selected="true"], [pinned]):hover .tab-close-button {
   opacity: 0.8 !important;
   width: 22px !important;
   padding: 5px !important;
@@ -258,10 +258,10 @@ dialog {
   border-top: 1px solid #18181d !important;
 }
 
-/* Hide clutter buttons in navbar */
+/* Hide clutter buttons in navbar (keep #identity-box visible for site permissions & mic/camera indicators) */
 #home-button,
 #tracking-protection-icon-container,
-#identity-box {
+#identity-icon-box {
   display: none !important;
 }
 
@@ -467,10 +467,6 @@ dialog button[default="true"]:hover:not([disabled]) {
 .panel-subview-body toolbarbutton {
   transition: background-color 0.16s ease, opacity 0.18s ease,
               border-color 0.16s ease, transform 0.16s ease !important;
-}
-
-.toolbarbutton-1:hover {
-  transform: translateY(-1px);
 }
 
 .tabbrowser-tab[fadein]:not([pinned]) {
