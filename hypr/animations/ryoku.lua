@@ -8,6 +8,7 @@ hl.config({
 hl.curve("ryokuSpring",  { type = "spring", mass = 1, stiffness = 260, damping = 28 })
 hl.curve("ryokuMove",    { type = "spring", mass = 1, stiffness = 220, damping = 26 })
 hl.curve("easeOutExpo",  { type = "bezier", points = { {0.16, 1}, {0.3, 1} } })
+hl.curve("easeOutQuint", { type = "bezier", points = { {0.22, 1}, {0.36, 1} } })
 hl.curve("quickOut",     { type = "bezier", points = { {0.25, 1}, {0.5, 1} } })
 hl.curve("almostLinear", { type = "bezier", points = { {0.5, 0.5}, {0.75, 1} } })
 hl.curve("liner",        { type = "bezier", points = { {1, 1}, {1, 1} } })
@@ -31,7 +32,9 @@ hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 2.0, bezier = "al
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.4, bezier = "almostLinear" })
 
 -- Workspaces, borders & live zoom
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 4.2, spring = "ryokuMove",   style = "slidefade 15%" })
+hl.animation({ leaf = "workspaces",    enabled = true, speed = 5.2, bezier = "easeOutQuint", style = "slidefade 20%" })
+hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 5.2, bezier = "easeOutQuint", style = "slidefade 20%" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 5.2, bezier = "easeOutQuint", style = "slidefade 20%" })
 hl.animation({ leaf = "border",        enabled = true, speed = 4.0, bezier = "easeOutExpo" })
 hl.animation({ leaf = "borderangle",   enabled = true, speed = 30,  bezier = "liner",       style = "once" })
 hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 5.5, bezier = "easeOutExpo" })

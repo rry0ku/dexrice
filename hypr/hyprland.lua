@@ -12,6 +12,7 @@ for _, mod in ipairs({
 	"keybind",
 	"windowrules",
 	"animations",
+	"hyprland-gui",
 	"themes.theme",
 	"dms.colors",
 	"dms.layout",
@@ -27,7 +28,6 @@ require("startup")
 require("inputs")
 require("keybind")
 require("windowrules")
-require("animations")
 require("themes.theme")
 
 hl.config({
@@ -57,6 +57,7 @@ hl.config({
 
 -- HyprMod managed settings
 require("hyprland-gui")
+require("animations")
 
 -- DMS Include Configs
 require("dms.colors")
@@ -64,3 +65,14 @@ require("dms.layout")
 require("dms.windowrules")
 require("dms.binds")
 require("dms.binds-user")
+
+-- Persistent layout overrides (survives DMS regenerating dms/layout.lua)
+hl.config({
+	general = {
+		gaps_in = 2,
+		gaps_out = 2,
+	},
+	decoration = {
+		rounding = 0,
+	},
+})

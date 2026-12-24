@@ -17,7 +17,7 @@ end
 hl.config({
 	general = {
 		gaps_in = 2,
-		gaps_out = 4,
+		gaps_out = 2,
 		border_size = 2,
 		col = {
 			active_border = "rgba(33333399)",
@@ -29,7 +29,7 @@ hl.config({
 	},
 
 	decoration = {
-		rounding = 14,
+		rounding = 0,
 		shadow = {
 			enabled = true,
 		},
