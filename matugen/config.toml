@@ -13,3 +13,7 @@ post_hook = "pkill -USR1 cava || true"
 [templates.luciole]
 input_path = "~/.config/matugen/templates/luciole-colors.toml"
 output_path = "~/.config/luciole/colors.toml"
+
+[templates.veluna]
+input_path = "~/.config/matugen/templates/veluna.css"
+output_path = "~/.config/veluna/matugen.css"
