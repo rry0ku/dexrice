@@ -317,6 +317,7 @@ PKGS_DESKTOP=(
   zed
   libreoffice-fresh
   wireshark-qt
+  prismlauncher
 )
 
 PKGS_FONTS=(
@@ -581,6 +582,13 @@ else
       for theme in "$SCRIPT_DIR/icons"/*; do
         [[ -e "$theme" ]] || continue
         deploy_item "$theme" "$DATA_HOME/icons/$(basename "$theme")"
+      done
+    fi
+
+    if [[ -d "$SCRIPT_DIR/prismlauncher/themes" ]]; then
+      for theme in "$SCRIPT_DIR/prismlauncher/themes"/*; do
+        [[ -e "$theme" ]] || continue
+        deploy_item "$theme" "$DATA_HOME/PrismLauncher/themes/$(basename "$theme")"
       done
     fi
 
