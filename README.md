@@ -2,9 +2,17 @@
 
 # dexrice
 
-**Personal Arch Linux dotfiles for Hyprland (Lua) + DMS (Dank Material Shell)**
+Hyprland + DMS dotfiles for Arch
 
-![Desktop Screenshot](./ss.png)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=archlinux&logoColor=white)
+![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=flat-square&logo=hyprland&logoColor=black)
+![Wayland](https://img.shields.io/badge/Wayland-FFBC00?style=flat-square&logo=wayland&logoColor=black)
+
+[Overview](#overview) · [Quick Start](#quick-start-fresh-arch-install) · [Keybinds](#keybinds) · [Repo Structure](#repo-structure)
+
+<br>
+
+<img src="./ss.png" alt="dexrice desktop screenshot" width="100%" />
 
 </div>
 
@@ -12,20 +20,20 @@
 
 ## Overview
 
-**dexrice** is my Wayland rice built around **Hyprland** (using its Lua configuration + scrolling layout) and **DMS (Dank Material Shell)** for the bar, launcher, notifications, lock screen, clipboard manager, and theming.
+`dexrice` is a complete Arch Linux Wayland desktop configuration built around Hyprland (configured in Lua with a scrolling layout) and Dank Material Shell (DMS) for the bar, launcher, notifications, lock screen, clipboard manager, and live theming. Wallpaper colors are generated with Matugen and synced across the shell, terminal, prompt, file manager, and system monitors, with an interactive `install.sh` script for fresh Arch installs.
 
-### What's Included
+### Components
 
-| Component | Details |
-| :--- | :--- |
-| **Window Manager** | `hypr/` — Hyprland Lua config (`hyprland.lua`, `keybind.lua`, `windowrules.lua`, `inputs.lua`, `startup.lua`, `monitors.lua`, animations & themes) |
-| **Desktop Shell** | `dms/` — DMS settings backup (`dms-settings.tar.gz`) + restore instructions |
-| **File Manager** | `luciole/` — Luciole Wayland file manager config + live wallpaper color sync via `matugen/` |
-| **Terminals** | `kitty/` (JetBrainsMono Nerd Font, DMS theme) & `wezterm/` |
-| **Shell & Prompt** | `fish/`, `.bashrc`, `starship.toml` |
-| **Editors** | `nvim/`, `zed/` |
-| **Apps & Audio** | `vesktop/`, `fastfetch/`, `pipewire/`, `icons/`, `backgrounds/` (40+ wallpapers) |
-| **Setup Script** | `install.sh` — installs all essential Hyprland, Wayland, XDG portal, GStreamer, audio, CLI, and font packages on a fresh Arch install |
+| Component | Path | Details |
+| :--- | :--- | :--- |
+| Window Manager | `hypr/` | Hyprland Lua config (`hyprland.lua`, `keybind.lua`, `windowrules.lua`, `inputs.lua`, `startup.lua`, `monitors.lua`), scrolling layout, and animations |
+| Desktop Shell | `dms/` | DMS settings backup (`dms-settings.tar.gz`) and restore workflow |
+| Dynamic Theming | `matugen/`, `btop/`, `cava/` | Live wallpaper color sync across DMS, Kitty, Starship, Luciole, btop, and cava |
+| File Manager | `luciole/` | Wayland file manager config synced with the active Matugen palette |
+| Terminals & Shell | `kitty/`, `wezterm/`, `fish/`, `.bashrc`, `starship.toml` | Kitty (JetBrainsMono Nerd Font), WezTerm, Fish, Bash, and theme-synced Starship prompt |
+| Editors | `nvim/`, `zed/`, `vscodium/` | Neovim, Zed, and VSCodium configurations |
+| Apps, Audio & Assets | `firefox/`, `vesktop/`, `fastfetch/`, `pipewire/`, `sddm/`, `icons/`, `backgrounds/` | Frosted-glass Firefox theme, Vesktop, PipeWire audio, SDDM login theme, custom icons, and 53 wallpapers |
+| Installer | `install.sh` | Automated Arch Linux installer for Hyprland, Wayland, XDG portals, GStreamer, audio, CLI tools, and fonts |
 
 ---
 
