@@ -12,8 +12,12 @@ if [[ -z "${BASH_SOURCE[0]:-}" || ! -d "$(cd -- "$(dirname -- "${BASH_SOURCE[0]:
     exit 1
   fi
   if ! command -v git >/dev/null 2>&1; then
+    if ! command -v sudo >/dev/null 2>&1; then
+      printf "sudo not found. Install git and sudo manually, then re-run.\n" >&2
+      exit 1
+    fi
     printf "Installing git...\n"
-    sudo pacman -Syu --needed --noconfirm git || {
+    sudo pacman -Syu --needed --noconfirm --ask 4 git || {
       printf "Could not install git. Install it manually and re-run.\n" >&2
       exit 1
     }
@@ -181,25 +185,6 @@ if ! $SKIP_PACKAGES && ! command -v pacman >/dev/null 2>&1; then
   exit 1
 fi
 
-# Authenticate sudo once up front and keep it alive, so long package installs
-# never leave a later sudo step (SDDM, usermod) waiting on a password prompt.
-if ! $DRY_RUN && { ! $SKIP_PACKAGES || ! $SKIP_SDDM; }; then
-  if sudo -v; then
-    (
-      while true; do
-        sudo -n true 2>/dev/null || exit 0
-        sleep 50
-        kill -0 "$$" 2>/dev/null || exit 0
-      done
-    ) &
-    SUDO_KEEPALIVE_PID=$!
-    trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true' EXIT
-  else
-    err "sudo authentication failed."
-    exit 1
-  fi
-fi
-
 PKGS_WAYLAND=(
   hyprland
   dux-shell
@@ -333,7 +318,9 @@ PKGS_FONTS=(
 wait_for_pacman_lock() {
   local waited=0
   while [[ -e /var/lib/pacman/db.lck ]] && pgrep -x 'pacman|pamac|pamac-daemon|packagekitd' >/dev/null 2>&1; do
-    ((waited == 0)) && warn "Another package manager is running — waiting for it to finish..."
+    if ((waited == 0)); then
+      warn "Another package manager is running — waiting for it to finish..."
+    fi
     sleep 3
     waited=$((waited + 3))
     if ((waited >= 180)); then
@@ -366,19 +353,23 @@ system_update() {
   fi
   wait_for_pacman_lock
   sudo pacman -Sy --needed --noconfirm "${keyrings[@]}" || true
+  wait_for_pacman_lock
   sudo pacman "${args[@]}"
 }
 
 # Install packages in one transaction; if that fails, retry one by one so a single
 # bad or conflicting package cannot block everything else. Always returns 0.
 install_packages() {
+  if (($# == 0)); then
+    return 0
+  fi
   local args=(-S --needed)
   if $NOCONFIRM; then
     args+=(--noconfirm --ask 4)
   fi
   wait_for_pacman_lock
   if sudo pacman "${args[@]}" "$@"; then
-    INSTALLED_COUNT=$#
+    INSTALLED_COUNT=$((INSTALLED_COUNT + $#))
     return 0
   fi
   warn "Bulk install failed — retrying package by package..."
@@ -397,18 +388,42 @@ install_packages() {
   return 0
 }
 
-banner
-
 ALL_PKGS=()
-$USE_WAYLAND && ALL_PKGS+=("${PKGS_WAYLAND[@]}")
-$USE_MEDIA && ALL_PKGS+=("${PKGS_MEDIA[@]}")
-$USE_SYSTEM && ALL_PKGS+=("${PKGS_SYSTEM[@]}")
-$USE_CLI && ALL_PKGS+=("${PKGS_CLI[@]}")
-$USE_DESKTOP && ALL_PKGS+=("${PKGS_DESKTOP[@]}")
-$USE_FONTS && ALL_PKGS+=("${PKGS_FONTS[@]}")
+if $USE_WAYLAND; then ALL_PKGS+=("${PKGS_WAYLAND[@]}"); fi
+if $USE_MEDIA; then ALL_PKGS+=("${PKGS_MEDIA[@]}"); fi
+if $USE_SYSTEM; then ALL_PKGS+=("${PKGS_SYSTEM[@]}"); fi
+if $USE_CLI; then ALL_PKGS+=("${PKGS_CLI[@]}"); fi
+if $USE_DESKTOP; then ALL_PKGS+=("${PKGS_DESKTOP[@]}"); fi
+if $USE_FONTS; then ALL_PKGS+=("${PKGS_FONTS[@]}"); fi
 if ((${#ALL_PKGS[@]} == 0)); then
   SKIP_PACKAGES=true
 fi
+
+# Authenticate sudo once up front and keep it alive, so long package installs
+# never leave a later sudo step (SDDM, usermod) waiting on a password prompt.
+if ! $DRY_RUN && { ! $SKIP_PACKAGES || ! $SKIP_SDDM; }; then
+  if ! command -v sudo >/dev/null 2>&1; then
+    err "sudo not found. Install sudo or run with --configs-only --no-sddm."
+    exit 1
+  fi
+  if sudo -v; then
+    (
+      while true; do
+        sudo -n true 2>/dev/null || exit 0
+        sleep 50 &
+        wait $! || exit 0
+        kill -0 "$$" 2>/dev/null || exit 0
+      done
+    ) &
+    SUDO_KEEPALIVE_PID=$!
+    trap 'pkill -P "$SUDO_KEEPALIVE_PID" 2>/dev/null || true; kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true' EXIT
+  else
+    err "sudo authentication failed."
+    exit 1
+  fi
+fi
+
+banner
 
 ALREADY_INSTALLED=0
 INSTALLED_COUNT=0
@@ -423,28 +438,41 @@ if $SKIP_PACKAGES; then
 else
   declare -A INSTALLED=()
   while IFS= read -r p; do
-    INSTALLED["$p"]=1
-  done < <(pacman -Qq)
+    [[ -n "$p" ]] && INSTALLED["$p"]=1
+  done < <(pacman -Qq 2>/dev/null || true)
 
   declare -A AVAILABLE=()
   while IFS= read -r p; do
-    AVAILABLE["$p"]=1
+    [[ -n "$p" ]] && AVAILABLE["$p"]=1
   done < <(pacman -Ssq 2>/dev/null || true)
 
   if ((${#AVAILABLE[@]} == 0)) && ! $DRY_RUN; then
     info "Pacman sync database is empty — syncing databases first..."
-    sudo pacman -Sy
+    wait_for_pacman_lock
+    sync_args=(-Sy)
+    if $NOCONFIRM; then
+      sync_args+=(--noconfirm)
+    fi
+    if ! sudo pacman "${sync_args[@]}"; then
+      err "Failed to sync pacman databases (check your network/mirrors)."
+      exit 1
+    fi
     while IFS= read -r p; do
-      AVAILABLE["$p"]=1
+      [[ -n "$p" ]] && AVAILABLE["$p"]=1
     done < <(pacman -Ssq 2>/dev/null || true)
   fi
 
   TO_INSTALL=()
   UNAVAILABLE=()
+  declare -A SEEN=()
 
   for pkg in "${ALL_PKGS[@]}"; do
+    if [[ -n "${SEEN[$pkg]:-}" ]]; then
+      continue
+    fi
+    SEEN["$pkg"]=1
     if [[ -n "${INSTALLED[$pkg]:-}" ]]; then
-      ((ALREADY_INSTALLED += 1))
+      ALREADY_INSTALLED=$((ALREADY_INSTALLED + 1))
     elif [[ -n "${AVAILABLE[$pkg]:-}" ]]; then
       TO_INSTALL+=("$pkg")
     else
@@ -515,6 +543,7 @@ else
     local target="$1"
     if [[ -e "$target" || -L "$target" ]]; then
       local rel="${target#"$HOME"/}"
+      rel="${rel#/}"
       if $DRY_RUN; then
         dim "[dry-run] backup  $target -> $BACKUP_DIR/$rel"
       else
@@ -533,6 +562,10 @@ else
     local src="$1"
     local dst="$2"
     [[ -e "$src" ]] || return 0
+    if [[ "$(realpath -m "$src")" == "$(realpath -m "$dst")" ]]; then
+      dim "Skipping $(basename "$src") (source and destination are identical)."
+      return 0
+    fi
     if ! backup_if_exists "$dst"; then
       warn "Could not back up $dst — skipping $(basename "$src")"
       return 0
@@ -589,7 +622,7 @@ else
     if [[ -d "$SCRIPT_DIR/backgrounds" ]]; then
       if $DRY_RUN; then
         info "[dry-run] merge   backgrounds -> $HOME/Pictures/Wallpapers (existing files kept)"
-      elif mkdir -p "$HOME/Pictures/Wallpapers" && cp -an "$SCRIPT_DIR/backgrounds/." "$HOME/Pictures/Wallpapers/"; then
+      elif mkdir -p "$HOME/Pictures/Wallpapers" && cp -a --update=none "$SCRIPT_DIR/backgrounds/." "$HOME/Pictures/Wallpapers/"; then
         COPIED_COUNT=$((COPIED_COUNT + 1))
         ok "Merged backgrounds -> $HOME/Pictures/Wallpapers"
       else
@@ -649,7 +682,7 @@ else
         if $DRY_RUN; then
           info "[dry-run] restore DMS settings from dms/dms-settings.tar.gz"
         else
-          timeout 120 dms backup restore "$SCRIPT_DIR/dms/dms-settings.tar.gz" &&
+          timeout 120 dms backup restore "$SCRIPT_DIR/dms/dms-settings.tar.gz" </dev/null &&
             ok "Restored DMS settings backup." ||
             warn "Could not restore DMS settings automatically."
         fi
@@ -673,14 +706,23 @@ else
   fi
 
   if systemctl --user list-units >/dev/null 2>&1; then
+    svc_enabled=0
+    svc_failed=0
     for svc in pipewire.service pipewire-pulse.service wireplumber.service; do
       if systemctl --user list-unit-files "$svc" >/dev/null 2>&1; then
-        systemctl --user enable --now "$svc" >/dev/null 2>&1 || warn "Could not enable $svc"
+        if systemctl --user enable --now "$svc" >/dev/null 2>&1; then
+          svc_enabled=$((svc_enabled + 1))
+        else
+          warn "Could not enable $svc"
+          svc_failed=$((svc_failed + 1))
+        fi
       fi
     done
-    ok "PipeWire / WirePlumber user services enabled."
+    if ((svc_enabled > 0 && svc_failed == 0)); then
+      ok "PipeWire / WirePlumber user services enabled."
+    fi
 
-    if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+    if [[ -n "${WAYLAND_DISPLAY:-}" ]] && systemctl --user list-unit-files xdg-desktop-portal-hyprland.service >/dev/null 2>&1; then
       systemctl --user restart xdg-desktop-portal-hyprland.service xdg-desktop-portal.service >/dev/null 2>&1 &&
         ok "Restarted xdg-desktop-portal services." ||
         warn "Could not restart portals (will start on next login)."
@@ -702,6 +744,7 @@ else
     sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d &&
       sudo rm -rf /usr/share/sddm/themes/sword &&
       sudo cp -r "$SCRIPT_DIR/sddm/sword" /usr/share/sddm/themes/sword &&
+      sudo chmod -R a+rX,go-w /usr/share/sddm/themes/sword &&
       printf "[Theme]\nCurrent=sword\n" | sudo tee /etc/sddm.conf.d/theme.conf >/dev/null
   }
   if install_sddm_theme; then
