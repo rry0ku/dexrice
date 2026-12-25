@@ -585,13 +585,6 @@ else
       done
     fi
 
-    if [[ -d "$SCRIPT_DIR/prismlauncher/themes" ]]; then
-      for theme in "$SCRIPT_DIR/prismlauncher/themes"/*; do
-        [[ -e "$theme" ]] || continue
-        deploy_item "$theme" "$DATA_HOME/PrismLauncher/themes/$(basename "$theme")"
-      done
-    fi
-
     # Merge (never replace) so wallpapers the user already has are kept in place.
     if [[ -d "$SCRIPT_DIR/backgrounds" ]]; then
       if $DRY_RUN; then

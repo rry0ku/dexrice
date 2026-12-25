@@ -1,6 +1,11 @@
 #!/bin/bash
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:$PATH"
 
+cfg="$HOME/.local/share/PrismLauncher/prismlauncher.cfg"
+if [ -f "$cfg" ] && grep -q '^Language=$' "$cfg"; then
+  sed -i 's/^Language=$/Language=en_US/' "$cfg"
+fi
+
 if command -v prismlauncher >/dev/null 2>&1; then
   exec prismlauncher "$@"
 fi

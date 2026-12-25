@@ -24,7 +24,7 @@
 | **Terminals** | `kitty/` (JetBrainsMono Nerd Font, DMS theme) & `wezterm/` |
 | **Shell & Prompt** | `fish/`, `.bashrc`, `starship.toml` |
 | **Editors** | `nvim/`, `zed/` |
-| **Apps & Audio** | `vesktop/`, `prismlauncher/` (Tokyo Night theme), `fastfetch/`, `pipewire/`, `icons/`, `backgrounds/` (40+ wallpapers) |
+| **Apps & Audio** | `vesktop/`, `fastfetch/`, `pipewire/`, `icons/`, `backgrounds/` (40+ wallpapers) |
 | **Setup Script** | `install.sh` — installs all essential Hyprland, Wayland, XDG portal, GStreamer, audio, CLI, and font packages on a fresh Arch install |
 
 ---
@@ -193,7 +193,6 @@ dexrice/
 ├── nvim/               # Neovim config
 ├── vscodium/           # VSCodium config
 ├── vesktop/            # Vesktop theme/config
-├── prismlauncher/      # Prism Launcher Tokyo Night theme
 ├── firefox/            # Firefox minimal frosted-glass theme (userChrome/userContent)
 ├── fastfetch/          # Fastfetch config
 ├── pipewire/           # PipeWire audio config
