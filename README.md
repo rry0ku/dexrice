@@ -98,6 +98,8 @@ Existing configs are automatically backed up to `~/.config-backup-<timestamp>/` 
 | <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>B</kbd> | Open Private Browser |
 | <kbd>SUPER</kbd> + <kbd>S</kbd> | Open Steam |
 | <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>V</kbd> | Open Video Player (`mpv`) |
+| <kbd>SUPER</kbd> + <kbd>P</kbd> | Open Prism Launcher |
+| <kbd>SUPER</kbd> + <kbd>D</kbd> | Open Discord (`vesktop` / Discord clients) |
 
 ### DMS Shell Controls
 

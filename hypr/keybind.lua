@@ -5,6 +5,8 @@ local EDITOR = "zed"
 local EXPLORER = "luciole"
 local BROWSER = scrPath .. "/browser-launcher.sh"
 local BROWSER_PRIVATE = BROWSER .. " private"
+local PRISM = scrPath .. "/prism-launcher.sh"
+local DISCORD = scrPath .. "/discord-launcher.sh"
 
 local KEY = {
 	TERMINAL = ("%s + RETURN"):format(mainMod),
@@ -32,6 +34,8 @@ local KEY = {
 	WORKSPACE_NEXT_MONITOR = ("%s + grave"):format(mainMod),
 	STEAM = ("%s + S"):format(mainMod),
 	VIDEO = ("%s + SHIFT + V"):format(mainMod),
+	PRISM = ("%s + P"):format(mainMod),
+	DISCORD = ("%s + D"):format(mainMod),
 
 	CLOSE = ("%s + Q"):format(mainMod),
 	FLOAT = ("%s + W"):format(mainMod),
@@ -143,6 +147,8 @@ hl.bind(
 	hl.dsp.exec_cmd("mpv --player-operation-mode=pseudo-gui --force-window=immediate"),
 	{ description = "Video player" }
 )
+hl.bind(KEY.PRISM, hl.dsp.exec_cmd(PRISM), { description = "Prism Launcher" })
+hl.bind(KEY.DISCORD, hl.dsp.exec_cmd(DISCORD), { description = "Discord" })
 
 -- 2. Window Management
 hl.bind(KEY.CLOSE, hl.dsp.window.close(), { description = "Close window" })
