@@ -1,5 +1,9 @@
 /* Minimal Pure-OLED & Frosted-Glass Firefox Theme */
 
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace !important;
+}
+
 :root,
 panel,
 menupopup,
