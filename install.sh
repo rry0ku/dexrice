@@ -711,7 +711,23 @@ else
       LW_PROFILE="$(find_lw_profile || true)"
       if [[ -z "$LW_PROFILE" ]] && ! $DRY_RUN && command -v librewolf >/dev/null 2>&1; then
         info "Initializing default LibreWolf profile headlessly..."
-        timeout -k 5 20 librewolf --headless --first-startup >/dev/null 2>&1 || true
+        librewolf --headless --first-startup >/dev/null 2>&1 &
+        lw_pid=$!
+        for _ in $(seq 1 30); do
+          LW_PROFILE="$(find_lw_profile || true)"
+          if [[ -n "$LW_PROFILE" && -f "$LW_PROFILE/prefs.js" ]]; then
+            break
+          fi
+          kill -0 "$lw_pid" 2>/dev/null || break
+          sleep 0.5
+        done
+        kill -TERM "$lw_pid" 2>/dev/null || true
+        for _ in $(seq 1 10); do
+          kill -0 "$lw_pid" 2>/dev/null || break
+          sleep 0.3
+        done
+        kill -KILL "$lw_pid" 2>/dev/null || true
+        wait "$lw_pid" 2>/dev/null || true
         LW_PROFILE="$(find_lw_profile || true)"
       fi
 
