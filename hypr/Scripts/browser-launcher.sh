@@ -7,7 +7,7 @@ if [ "$1" = "private" ]; then
   shift
 fi
 
-for b in firefox helium brave-origin brave zen-browser vivaldi librewolf; do
+for b in librewolf firefox helium brave-origin brave zen-browser vivaldi; do
   if command -v "$b" >/dev/null 2>&1; then
     if [ "$PRIVATE" = 1 ]; then
       case "$b" in

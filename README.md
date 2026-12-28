@@ -32,7 +32,7 @@ Hyprland + DMS dotfiles for Arch
 | File Manager | `luciole/` | Wayland file manager config synced with the active Matugen palette |
 | Terminals & Shell | `kitty/`, `wezterm/`, `fish/`, `.bashrc`, `starship.toml` | Kitty (JetBrainsMono Nerd Font), WezTerm, Fish, Bash, and theme-synced Starship prompt |
 | Editors | `nvim/`, `zed/`, `vscodium/` | Neovim, Zed, and VSCodium configurations |
-| Apps, Audio & Assets | `firefox/`, `vesktop/`, `fastfetch/`, `pipewire/`, `sddm/`, `icons/`, `backgrounds/` | Frosted-glass Firefox theme, Vesktop, PipeWire audio, SDDM login theme, custom icons, and 53 wallpapers |
+| Apps, Audio & Assets | `librewolf/`, `firefox/`, `vesktop/`, `fastfetch/`, `pipewire/`, `sddm/`, `icons/`, `backgrounds/` | Frosted-glass LibreWolf & Firefox themes, Vesktop, PipeWire audio, SDDM login theme, custom icons, and 53 wallpapers |
 | Installer | `install.sh` | Automated Arch Linux installer for Hyprland, Wayland, XDG portals, GStreamer, audio, CLI tools, and fonts |
 
 ---
@@ -78,7 +78,7 @@ cd ~/dexrice
 | `--no-media` | Skip Audio, PipeWire & GStreamer packages |
 | `--no-system` | Skip XDG plumbing, SDDM, Qt6, auth, Bluetooth, power & filesystem packages |
 | `--no-cli` | Skip Terminal, Fish, Starship, Neovim & CLI tool packages |
-| `--no-desktop` | Skip Luciole, archives, GVFS, Firefox, LibreOffice & Wireshark packages |
+| `--no-desktop` | Skip Luciole, archives, GVFS, LibreWolf, Firefox, LibreOffice & Wireshark packages |
 | `--no-fonts` | Skip font packages |
 | `-h`, `--help` | Show help message |
 
@@ -102,8 +102,8 @@ Existing configs are automatically backed up to `~/.config-backup-<timestamp>/` 
 | <kbd>SUPER</kbd> + <kbd>Return</kbd> | Open Terminal (`kitty`) |
 | <kbd>SUPER</kbd> + <kbd>E</kbd> | Open File Manager (`luciole`) |
 | <kbd>SUPER</kbd> + <kbd>C</kbd> | Open Code Editor (`zed`) |
-| <kbd>SUPER</kbd> + <kbd>B</kbd> | Open Browser |
-| <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>B</kbd> | Open Private Browser |
+| <kbd>SUPER</kbd> + <kbd>B</kbd> | Open Browser (`librewolf`) |
+| <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>B</kbd> | Open Private Browser (`librewolf`) |
 | <kbd>SUPER</kbd> + <kbd>S</kbd> | Open Steam |
 | <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>V</kbd> | Open Video Player (`mpv`) |
 | <kbd>SUPER</kbd> + <kbd>P</kbd> | Open Prism Launcher |
@@ -201,6 +201,7 @@ dexrice/
 ├── nvim/               # Neovim config
 ├── vscodium/           # VSCodium config
 ├── vesktop/            # Vesktop theme/config
+├── librewolf/          # LibreWolf minimal OLED & frosted-glass theme (userChrome/userContent)
 ├── firefox/            # Firefox minimal frosted-glass theme (userChrome/userContent)
 ├── fastfetch/          # Fastfetch config
 ├── pipewire/           # PipeWire audio config

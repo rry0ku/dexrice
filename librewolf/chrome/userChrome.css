@@ -1,0 +1,489 @@
+/* Minimal Pure-OLED & Frosted-Glass Firefox Theme */
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace !important;
+}
+
+:root,
+panel,
+menupopup,
+dialog {
+  /* Match firefox-oled@oled.firefox theme colors */
+  --lwt-text-color: #D6D5DA !important;
+  --toolbar-color: #D6D5DA !important;
+  --toolbarbutton-icon-fill: #949297 !important;
+  --tab-selected-textcolor: #D6D5DA !important;
+  --lwt-tab-line-color: #817F84 !important;
+  --tab-loading-fill: #817F84 !important;
+  --sidebar-background-color: #000000 !important;
+  --sidebar-text-color: #D6D5DA !important;
+  --sidebar-border-color: #312F33 !important;
+
+  /* Monochrome OLED accent & button tokens (no purple/blue, no white-on-white buttons) */
+  --color-accent-primary: #3f3f4a !important;
+  --color-accent-primary-hover: #525260 !important;
+  --color-accent-primary-active: #636373 !important;
+  --color-accent-primary-selected: #3f3f4a !important;
+  --color-accent-attention: #e4e4e7 !important;
+  --focus-outline-color: rgba(255, 255, 255, 0.32) !important;
+  --toolbarbutton-icon-fill-attention: #ffffff !important;
+
+  /* Sleek dark-OLED primary & secondary buttons in popups/dialogs */
+  --button-background-color: #101014 !important;
+  --button-background-color-hover: #191920 !important;
+  --button-background-color-active: #23232c !important;
+  --button-background-color-selected: #23232c !important;
+  --button-border-color: rgba(255, 255, 255, 0.13) !important;
+  --button-border-color-hover: rgba(255, 255, 255, 0.24) !important;
+  --button-border-color-active: rgba(255, 255, 255, 0.3) !important;
+  --button-text-color: #d4d4d8 !important;
+  --button-text-color-hover: #ffffff !important;
+  --button-text-color-active: #ffffff !important;
+
+  --button-background-color-primary: #1f1f27 !important;
+  --button-background-color-primary-hover: #2c2c38 !important;
+  --button-background-color-primary-active: #383846 !important;
+  --button-background-color-primary-selected: #2c2c38 !important;
+  --button-border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  --button-border-color-primary: rgba(255, 255, 255, 0.24) !important;
+  --button-border-color-primary-hover: rgba(255, 255, 255, 0.38) !important;
+  --button-border-color-primary-active: rgba(255, 255, 255, 0.45) !important;
+  --button-text-color-primary: #ffffff !important;
+  --button-text-color-primary-hover: #ffffff !important;
+  --button-text-color-primary-active: #ffffff !important;
+  --button-text-color-primary-selected: #ffffff !important;
+
+  /* Pure black OLED popups & panels */
+  --panel-background-color: #000000 !important;
+  --panel-color: #e4e4e7 !important;
+  --panel-border-color: #1c1c22 !important;
+  --arrowpanel-background: #000000 !important;
+  --arrowpanel-color: #e4e4e7 !important;
+  --arrowpanel-border-color: #1c1c22 !important;
+  --autocomplete-popup-background: #000000 !important;
+  --autocomplete-popup-color: #e4e4e7 !important;
+  --autocomplete-popup-highlight-background: #18181e !important;
+  --autocomplete-popup-highlight-color: #ffffff !important;
+
+  /* URL bar & field tokens */
+  --urlbar-background-color: rgba(10, 10, 12, 0.72) !important;
+  --urlbar-background-color-hover: rgba(18, 18, 22, 0.85) !important;
+  --urlbar-background-color-focus: #000000 !important;
+  --toolbar-field-background-color: rgba(10, 10, 12, 0.72) !important;
+  --toolbar-field-focus-background-color: #000000 !important;
+  --toolbar-field-color: #e4e4e7 !important;
+  --toolbar-field-focus-color: #ffffff !important;
+  --toolbar-field-border-color: rgba(255, 255, 255, 0.14) !important;
+  --toolbar-field-focus-border-color: rgba(255, 255, 255, 0.28) !important;
+  --toolbar-field-border-color-focus: rgba(255, 255, 255, 0.28) !important;
+  --urlbar-box-bgcolor: #121216 !important;
+  --urlbar-box-hover-bgcolor: #1c1c22 !important;
+  --urlbar-box-active-bgcolor: #24242c !important;
+  --urlbar-box-focus-bgcolor: #18181e !important;
+  --link-color: #a1a1aa !important;
+
+  /* Pill tab tokens */
+  --tab-border-radius: 999px !important;
+  --tab-background-color: transparent !important;
+  --tab-background-color-hover: rgba(255, 255, 255, 0.07) !important;
+  --tab-background-color-selected: #141418 !important;
+  --tab-border-color: transparent !important;
+  --tab-border-color-hover: rgba(255, 255, 255, 0.08) !important;
+  --tab-border-color-selected: rgba(255, 255, 255, 0.2) !important;
+}
+
+:root,
+#main-window,
+#navigator-toolbox,
+#nav-bar,
+#PersonalToolbar,
+#TabsToolbar,
+#browser,
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserContainer {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#main-window {
+  background-color: rgba(6, 6, 8, 0.78) !important;
+}
+
+/* Hide window controls (Hyprland tiling) */
+.titlebar-buttonbox-container,
+.titlebar-spacer {
+  display: none !important;
+}
+
+/* ===== Floating Pill Tabs ===== */
+#TabsToolbar {
+  padding: 3px 6px 0 !important;
+}
+
+#tabbrowser-tabs {
+  border-inline-start: none !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab::before,
+#tabbrowser-tabs .tabbrowser-tab::after {
+  display: none !important;
+}
+
+.tabbrowser-tab {
+  padding-inline: 2px !important;
+}
+
+.tab-background {
+  border-radius: 999px !important;
+  margin-block: 3px !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+              box-shadow 0.18s ease !important;
+}
+
+/* Active tab: crisp dark OLED pill */
+.tabbrowser-tab:is([visuallyselected], [selected="true"]) .tab-background {
+  background-color: #141418 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.75) !important;
+}
+
+/* Inactive tab hover */
+.tabbrowser-tab:not([visuallyselected], [selected="true"]):hover .tab-background {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+.tabbrowser-tab:not([visuallyselected], [selected="true"]) .tab-content {
+  opacity: 0.65;
+  transition: opacity 0.16s ease !important;
+}
+
+.tabbrowser-tab:is([visuallyselected], [selected="true"], :hover) .tab-content {
+  opacity: 1;
+}
+
+/* Hide close (×) button on background tabs until hovered (respect narrow-tab mode) */
+#tabbrowser-tabs:not([closebuttons="activetab"]) .tabbrowser-tab:not([visuallyselected], [selected="true"], [pinned]) .tab-close-button {
+  opacity: 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.15s ease, width 0.15s ease, padding 0.15s ease !important;
+}
+
+#tabbrowser-tabs:not([closebuttons="activetab"]) .tabbrowser-tab:not([visuallyselected], [selected="true"], [pinned]):hover .tab-close-button {
+  opacity: 0.8 !important;
+  width: 22px !important;
+  padding: 5px !important;
+  pointer-events: auto !important;
+}
+
+.tab-close-button:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+}
+
+/* ===== Minimal Navbar & Pill URL Bar ===== */
+#nav-bar {
+  padding: 4px 6px !important;
+  min-height: 36px !important;
+}
+
+#urlbar-background,
+.urlbar-background {
+  background-color: rgba(10, 10, 12, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+              box-shadow 0.25s ease, border-radius 0.15s ease !important;
+}
+
+#urlbar:not([focused]) :is(#urlbar-background, .urlbar-background):hover {
+  background-color: rgba(20, 20, 24, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+#urlbar:not([focused]) #urlbar-input,
+#urlbar:not([focused]) .urlbar-input {
+  text-align: center !important;
+}
+
+#urlbar[focused="true"]:not([open]) :is(#urlbar-background, .urlbar-background) {
+  background-color: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14),
+              0 6px 20px rgba(0, 0, 0, 0.75) !important;
+}
+
+/* Pure OLED URL Dropdown (#urlbar[open] + .urlbarView) */
+#urlbar[open] :is(#urlbar-background, .urlbar-background),
+.urlbarView-background {
+  background-color: #000000 !important;
+  border: 1px solid #222228 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.92) !important;
+}
+
+.urlbarView {
+  color: #e4e4e7 !important;
+}
+
+.urlbarView-body-inner {
+  border-top: 1px solid #18181d !important;
+}
+
+.urlbarView-row-inner {
+  border-radius: 10px !important;
+}
+
+.urlbarView-row:hover > .urlbarView-row-inner {
+  background-color: #121216 !important;
+  color: #ffffff !important;
+}
+
+.urlbarView-row[selected] > .urlbarView-row-inner {
+  background-color: #1a1a20 !important;
+  color: #ffffff !important;
+}
+
+.urlbarView-url {
+  color: #a1a1aa !important;
+}
+
+.urlbarView-action {
+  background-color: #18181e !important;
+  color: #d4d4d8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Search one-off footer inside URL dropdown */
+#urlbar .search-one-offs {
+  background-color: #050507 !important;
+  border-top: 1px solid #18181d !important;
+}
+
+/* Hide clutter buttons in navbar (keep #identity-box visible for site permissions & mic/camera indicators) */
+#home-button,
+#tracking-protection-icon-container,
+#identity-icon-box {
+  display: none !important;
+}
+
+#star-button-box {
+  border-radius: 999px !important;
+}
+
+#star-button[starred] {
+  fill: #ffffff !important;
+}
+
+/* ===== Sleek Pure-OLED Right-Click Menus & Toolbar Popups ===== */
+menupopup {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  --panel-background-color: #030304 !important;
+  --panel-text-color: #e4e4e7 !important;
+  --panel-color: #e4e4e7 !important;
+  --panel-border-color: rgba(255, 255, 255, 0.12) !important;
+  --panel-border-radius: 12px !important;
+  --panel-padding: 6px !important;
+  --panel-separator-color: rgba(255, 255, 255, 0.08) !important;
+  --panel-box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88),
+                      inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  --menuitem-padding-block: 6px !important;
+  --menuitem-padding-inline: 11px !important;
+  --menuitem-border-radius: 8px !important;
+  --menu-arrow-opacity: 0.55 !important;
+  color: #e4e4e7 !important;
+}
+
+menupopup::part(content) {
+  background: #030304 !important;
+  background-color: #030304 !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Toolbar & extension panels */
+panel {
+  --panel-background: #030304 !important;
+  --panel-background-color: #030304 !important;
+  --panel-color: #e4e4e7 !important;
+  --panel-border-color: rgba(255, 255, 255, 0.12) !important;
+  --panel-separator-color: rgba(255, 255, 255, 0.08) !important;
+  color: #e4e4e7 !important;
+}
+
+panel::part(content),
+.panel-arrowcontent {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background: #030304 !important;
+  background-color: #030304 !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88),
+              inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+panelview,
+.panel-subview-body {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #e4e4e7 !important;
+}
+
+/* Top navigation icon row in page right-click menu (Back / Forward / Reload / Bookmark) */
+#context-navigation {
+  background: transparent !important;
+  padding: 1px 0 3px !important;
+  gap: 4px !important;
+}
+
+#context-navigation > .menuitem-iconic {
+  border-radius: 8px !important;
+  padding: 2px 0 !important;
+}
+
+/* Menu items */
+menupopup menu,
+menupopup menuitem {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  color: #e4e4e7 !important;
+  border-radius: 8px !important;
+  margin: 1px 0 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.01em !important;
+  transition: background-color 0.11s ease, color 0.11s ease,
+              box-shadow 0.11s ease !important;
+}
+
+menupopup menu[_moz-menuactive="true"]:not([disabled="true"]),
+menupopup menuitem[_moz-menuactive="true"]:not([disabled="true"]),
+menupopup menu:hover:not([disabled="true"]),
+menupopup menuitem:hover:not([disabled="true"]),
+.subviewbutton:not([disabled]):hover,
+.subviewbutton[_moz-menuactive="true"] {
+  background-color: #17171d !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07) !important;
+  --menu-arrow-opacity: 0.95 !important;
+}
+
+/* Keyboard shortcut hints (e.g. Ctrl+C) & submenu chevrons */
+menupopup .menu-accel {
+  color: #71717a !important;
+  font-size: 11.5px !important;
+  margin-inline-start: 24px !important;
+}
+
+menupopup :is(menu, menuitem)[_moz-menuactive="true"]:not([disabled="true"]) .menu-accel {
+  color: #a1a1aa !important;
+}
+
+menupopup > menu::after {
+  margin-inline-start: 16px !important;
+}
+
+/* Disabled items */
+menupopup menu[disabled="true"],
+menupopup menuitem[disabled="true"] {
+  color: #52525b !important;
+  opacity: 0.55 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Crisp 1px inset hairline dividers */
+menuseparator {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding-block: 5px !important;
+  margin-inline: 8px !important;
+}
+
+menuseparator::before {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+toolbarseparator {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Popup & dialog action buttons (OK / Add / Cancel / Allow) */
+panel :is(button.popup-notification-primary-button, button.popup-notification-secondary-button, button.footer-button, dialog button),
+dialog button {
+  appearance: none !important;
+  -moz-default-appearance: none !important;
+  background-color: #101014 !important;
+  color: #d4d4d8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 8px !important;
+}
+
+panel :is(button.popup-notification-primary-button, button.popup-notification-secondary-button, button.footer-button):hover:not([disabled]),
+dialog button:hover:not([disabled]) {
+  background-color: #1b1b22 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+panel :is(button.popup-notification-primary-button, button.footer-button[default="true"]),
+dialog button[default="true"] {
+  background-color: #1f1f27 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+}
+
+panel :is(button.popup-notification-primary-button, button.footer-button[default="true"]):hover:not([disabled]),
+dialog button[default="true"]:hover:not([disabled]) {
+  background-color: #2c2c38 !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Thin, themed scrollbars in the UI */
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent !important;
+}
+
+/* Smooth hover / state transitions */
+.toolbarbutton-1,
+.tab-background,
+.tabbrowser-tab,
+.urlbarView-row,
+.urlbarView-row-inner,
+.panel-subview-body toolbarbutton {
+  transition: background-color 0.16s ease, opacity 0.18s ease,
+              border-color 0.16s ease, transform 0.16s ease !important;
+}
+
+.tabbrowser-tab[fadein]:not([pinned]) {
+  transition: max-width 0.2s ease, min-width 0.2s ease, opacity 0.2s ease !important;
+}

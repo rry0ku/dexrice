@@ -42,6 +42,8 @@ hl.window_rule({
 -- Opacity rules
 hl.window_rule({ match = { class = "^firefox$" }, opacity = 1.0 })
 hl.window_rule({ match = { class = "^firefox$", title = "^((New Tab|Private Browsing) [-–—] )?Mozilla Firefox( Private Browsing)?$" }, opacity = 0.80 })
+hl.window_rule({ match = { class = "^[Ll]ibre[Ww]olf$" }, opacity = 1.0 })
+hl.window_rule({ match = { class = "^[Ll]ibre[Ww]olf$", title = "^((New Tab|Private Browsing) [-–—] )?LibreWolf( Private Browsing)?$" }, opacity = 0.80 })
 hl.window_rule({ match = { class = "^brave-browser$" }, opacity = 1.0 })
 hl.window_rule({ match = { class = "^code-oss$" }, opacity = 1.0 })
 hl.window_rule({ match = { class = "^[Cc]ode$" }, opacity = 1.0 })

@@ -142,7 +142,7 @@ Package Group Flags:
       --no-media       Skip Audio, PipeWire & GStreamer packages
       --no-system      Skip XDG plumbing, SDDM, Qt6, auth, Bluetooth, power & filesystem packages
       --no-cli         Skip Terminal, Fish, Starship, Neovim & CLI tool packages
-      --no-desktop     Skip Luciole, archives, GVFS, Firefox, LibreOffice & Wireshark packages
+      --no-desktop     Skip Luciole, archives, GVFS, LibreWolf, Firefox, LibreOffice & Wireshark packages
       --no-fonts       Skip font packages
 
   -h, --help           Show this help message
@@ -298,6 +298,7 @@ PKGS_DESKTOP=(
   gvfs-mtp
   gvfs-smb
   nwg-look
+  librewolf
   firefox
   zed
   libreoffice-fresh
@@ -674,6 +675,53 @@ else
         info "[dry-run] Would initialize Firefox profile and copy firefox/user.js + firefox/chrome"
       else
         warn "No Firefox profile found — launch Firefox once, then re-run with --configs-only to apply firefox/ theme."
+      fi
+    fi
+
+    if [[ -d "$SCRIPT_DIR/librewolf" ]]; then
+      # Prefer the profile LibreWolf itself marks as default; fall back to a glob.
+      find_lw_profile() {
+        local base def cand
+        for base in "$CONFIG_HOME/librewolf/librewolf" "$HOME/.librewolf" "$CONFIG_HOME/librewolf"; do
+          [[ -d "$base" ]] || continue
+          def=""
+          if [[ -f "$base/installs.ini" ]]; then
+            def="$(awk -F= '$1=="Default"{print $2; exit}' "$base/installs.ini" 2>/dev/null || true)"
+          fi
+          if [[ -z "$def" && -f "$base/profiles.ini" ]]; then
+            def="$(awk -F= '/^\[Install/{f=1;next} /^\[/{f=0} f && $1=="Default"{print $2; exit}' "$base/profiles.ini" 2>/dev/null || true)"
+          fi
+          if [[ -n "$def" ]]; then
+            [[ "$def" == /* ]] || def="$base/$def"
+            if [[ -d "$def" ]]; then
+              printf '%s\n' "$def"
+              return 0
+            fi
+          fi
+          for cand in "$base"/*.default-release "$base"/*.default; do
+            if [[ -d "$cand" ]]; then
+              printf '%s\n' "$cand"
+              return 0
+            fi
+          done
+        done
+        return 1
+      }
+
+      LW_PROFILE="$(find_lw_profile || true)"
+      if [[ -z "$LW_PROFILE" ]] && ! $DRY_RUN && command -v librewolf >/dev/null 2>&1; then
+        info "Initializing default LibreWolf profile headlessly..."
+        timeout -k 5 20 librewolf --headless --first-startup >/dev/null 2>&1 || true
+        LW_PROFILE="$(find_lw_profile || true)"
+      fi
+
+      if [[ -n "$LW_PROFILE" ]]; then
+        deploy_item "$SCRIPT_DIR/librewolf/user.js" "$LW_PROFILE/user.js"
+        deploy_item "$SCRIPT_DIR/librewolf/chrome" "$LW_PROFILE/chrome"
+      elif $DRY_RUN; then
+        info "[dry-run] Would initialize LibreWolf profile and copy librewolf/user.js + librewolf/chrome"
+      else
+        warn "No LibreWolf profile found — launch LibreWolf once, then re-run with --configs-only to apply librewolf/ theme."
       fi
     fi
 
