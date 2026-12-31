@@ -268,6 +268,9 @@ PKGS_CLI=(
   fzf
   zoxide
   jq
+  imagemagick
+  img2pdf
+  pandoc-cli
   btop
   cava
   cmatrix
